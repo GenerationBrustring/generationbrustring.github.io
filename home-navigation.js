@@ -100,7 +100,25 @@ const c=(key,de,en)=>[key,tr(de,en)];
 function table(rows,columns,season,extra=false){
  const wrap=node("div",null,"gb-season-scroll"),tab=node("table",null,"gb-season-table"+(extra?" gb-season-metrics":"")),head=node("thead"),hr=node("tr");
  hr.append(node("th",tr("Wettbewerb","Competition")));for(const [,name] of columns)hr.append(node("th",name));head.append(hr);tab.append(head);
- const body=node("tbody");for(const r of rows){const row=node("tr",null,r.kind==="overall"?"gb-season-total":"");row.append(node("td",label(r.kind,r,season)));for(const [k] of columns)row.append(node("td",fmt(k==="apps"?r.starts+r.substitute_appearances:r[k],k)));body.append(row)}tab.append(body);wrap.append(tab);return wrap;
+ const body=node("tbody");for(const r of rows){const row=node("tr",null,r.kind==="overall"?"gb-season-total":"");row.append(node("td",label(r.kind,r,season)));for(const [k] of columns)row.append(node("td",fmt(k==="apps"?r.starts+r.substitute_appearances:r[k],k)));body.append(row)}tab.append(body);wrap.append(tab);
+ const mobile=node("div",null,"gb-season-mobile");
+ for(const r of rows){
+  const card=node("details",null,"gb-season-mobile-card"+(r.kind==="overall"?" gb-season-mobile-total":""));
+  const summary=node("summary"),heading=node("span",label(r.kind,r,season),"gb-season-mobile-name");
+  summary.append(heading);
+  if(!extra){
+   const overview=node("span",null,"gb-season-mobile-overview");
+   overview.append(node("span",fmt(r.starts+r.substitute_appearances,"apps")+" "+tr("Sp.","Apps")),node("strong",fmt(r.average_rating,"average_rating")+" "+tr("Ø","Avg.")));
+   summary.append(overview);
+  }
+  card.append(summary);card.open=r.kind==="overall";
+  const values=node("dl",null,"gb-season-mobile-grid");
+  for(const [k,name] of columns){
+   const metric=node("div");metric.append(node("dt",name),node("dd",fmt(k==="apps"?r.starts+r.substitute_appearances:r[k],k)));values.append(metric);
+  }
+  card.append(values);mobile.append(card);
+ }
+ wrap.append(mobile);return wrap;
 }
 function update(){
  const main=document.getElementById("player-main"),profile=document.getElementById("roster-page");
@@ -128,4 +146,135 @@ function update(){
  empty.replaceWith(wrap);detail.open=true;
 }
 const old=root.renderRoster;if(typeof old==="function"){root.renderRoster=function(...args){const result=old.apply(this,args);update();return result};update();}
+})(typeof window==="undefined"?globalThis:window);
+
+
+/* Smartphone view: desktop rules above are intentionally untouched. */
+;(function(root){
+"use strict";
+if(typeof document==="undefined")return;
+const mobileCSS=document.createElement("style");
+mobileCSS.id="gb-smartphone-v1";
+mobileCSS.textContent=`
+.gb-season-mobile,.gb-mobile-table-toggle{display:none}
+@media(max-width:850px){
+ .header-inner{padding:4px 12px 0}
+ .brand img{width:60px;height:60px}
+ .brand-name{font-size:23px}
+ .brand-year{font-size:16px}
+ .languages button{min-width:40px;min-height:44px}
+ .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;min-width:0;gap:0;overflow:visible;padding:0}
+ .nav a{min-height:48px;height:auto;justify-content:center;text-align:center;white-space:normal;line-height:1.12;font-size:15px;padding:8px 3px}
+ .nav a[aria-current=page]:after{height:3px}
+ .hero h1{font-size:clamp(35px,10.8vw,68px)}
+ .dashboard{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
+ .dashboard .tile:last-child{grid-column:auto}
+ .dashboard .tile{min-height:0}
+ .dashboard .form-body{min-height:95px}
+ .match-fixture{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);padding:20px 12px 16px;gap:5px}
+ .match-crest{width:clamp(78px,25vw,112px);height:clamp(78px,25vw,112px)}
+ .match-versus{margin-top:calc(clamp(78px,25vw,112px)/2 - 11px)}
+ .match-team strong{font-size:18px;line-height:1.15;min-height:2.3em}
+ .match-meta{padding:8px 8px;margin:0 12px;font-size:12px;gap:5px}
+ .match-card .gb-home-detail{min-height:44px;padding:12px 16px}
+ .dashboard .table-scroll table{table-layout:fixed;width:100%;min-width:0}
+ .dashboard .table-scroll th:first-child,.dashboard .table-scroll td:first-child{width:28px}
+ .dashboard .table-scroll th:nth-last-child(-n+2),.dashboard .table-scroll td:nth-last-child(-n+2){width:38px;text-align:right}
+ .dashboard .gb-table-club{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+ .roster-page{padding:18px 12px 28px}
+ .roster-layout,.player-layout{grid-template-columns:minmax(0,1fr);min-width:0}
+ .roster-sidebar{display:none}
+ .roster-select{display:block;margin-bottom:12px;min-width:0}
+ .roster-select label{display:block;margin:0 0 6px;font-weight:700}
+ .roster-select select{width:100%;min-width:0;min-height:48px;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px;background:#fff}
+ .player-picture{width:min(100%,220px);max-width:220px;position:static;justify-self:center}
+ .player-photo{aspect-ratio:3/4;object-position:center top}
+ .player-name{font-size:clamp(30px,8vw,42px)}
+ .player-sub{gap:9px}
+ .profile-data{grid-template-columns:minmax(0,1fr)}
+ .data-row .data-label{flex-shrink:1;min-width:0}
+ .data-row strong{min-width:0}
+ .attributes-box{grid-template-columns:minmax(0,1fr);gap:20px}
+ .attribute-row{min-height:32px;font-size:14px;grid-template-columns:minmax(0,1fr) 34px 26px;gap:6px}
+ .profile-box,.attributes-box,.other-data{padding:14px}
+ .other-data summary{min-height:44px;font-size:21px;padding:7px 0}
+ .development-toolbar{padding:12px;gap:8px}
+ .development-actions{width:100%;gap:8px}
+ .development-actions button{min-height:44px;flex:1 1 125px}
+ .gb-season-wrap{min-width:0;gap:9px}
+ .gb-season-scroll{overflow:visible;min-width:0}
+ .gb-season-table{display:none}
+ .gb-season-mobile{display:grid;gap:8px;min-width:0}
+ .gb-season-mobile-card{border:1px solid #e1e1e1;border-radius:7px;overflow:hidden;background:#fff}
+ .gb-season-mobile-total{border-color:#e9bec4;background:#fff5f6}
+ .gb-season-wrap .gb-season-mobile-card>summary{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 10px;min-height:48px;list-style:none;cursor:pointer;font:600 14px/1.3 Inter,Arial,sans-serif}
+ .gb-season-mobile-card>summary::-webkit-details-marker{display:none}
+ .gb-season-mobile-card>summary:after{content:"";height:8px;width:8px;flex:0 0 8px;border:solid #a00018;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px 0}
+ .gb-season-mobile-card[open]>summary:after{transform:rotate(225deg);margin-bottom:-3px}
+ .gb-season-mobile-card[open]>summary{margin-bottom:0;border-bottom:1px solid #e4e4e4}
+ .gb-season-mobile-name{min-width:0;overflow-wrap:anywhere;flex:1}
+ .gb-season-mobile-overview{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#555}
+ .gb-season-mobile-overview strong{color:#111;font-size:13px}
+ .gb-season-mobile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:4px 8px 8px}
+ .gb-season-mobile-grid>div{padding:8px 4px;border-bottom:1px solid #e6e6e6;min-width:0}
+ .gb-season-mobile-grid dt{font-size:12px;color:#686868;overflow-wrap:anywhere;line-height:1.3}
+ .gb-season-mobile-grid dd{font-weight:700;font-size:16px;margin:4px 0 0;font-variant-numeric:tabular-nums;white-space:normal}
+ .gb-season-meta{font-size:13px}
+ .youth-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .youth-portrait-frame{height:clamp(135px,40vw,200px)}
+ .youth-card-info p{overflow-wrap:anywhere}
+ .comp-shell{padding:18px 10px 32px}
+ .comp-heading{align-items:flex-start;gap:6px}
+ .comp-heading h1{font-size:clamp(32px,8.5vw,43px);line-height:1}
+ .comp-heading span{font-size:12px;text-align:right}
+ .comp-content{padding:10px;gap:12px;min-width:0}
+ .comp-section h2{padding:10px 12px;font-size:24px}
+ .comp-scroll{max-width:100%;overflow:auto}
+ .comp-scroll:not(.gb-mobile-full) .comp-table{min-width:0;width:100%;table-layout:fixed}
+ .comp-scroll:not(.gb-mobile-full) .comp-table :is(th,td):nth-child(n+4):nth-child(-n+7){display:none}
+ .comp-scroll:not(.gb-mobile-full) .comp-table :is(th,td){padding:7px 4px;font-size:12px;line-height:1.3}
+ .comp-scroll:not(.gb-mobile-full) .comp-table :is(th,td):first-child{width:25px;text-align:center}
+ .comp-scroll:not(.gb-mobile-full) .comp-table :is(th,td):nth-child(2){width:auto;white-space:normal;overflow-wrap:anywhere;text-align:left}
+ .comp-scroll:not(.gb-mobile-full) .comp-table :is(th,td):nth-child(3){width:31px}
+ .comp-scroll:not(.gb-mobile-full) .comp-table :is(th,td):nth-child(8){width:37px}
+ .comp-scroll:not(.gb-mobile-full) .comp-table :is(th,td):nth-child(9){width:35px}
+ .gb-mobile-table-toggle{display:block;position:sticky;left:0;min-height:44px;padding:10px 12px;border:0;border-bottom:1px solid #e6e6e6;background:#fafafa;color:#a00018;font-weight:700;font-size:13px;width:100%;text-align:left}
+ .comp-matches{padding:0 8px}
+ .comp-teams{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:5px;font-size:13px;line-height:1.2}
+ .comp-teams .gb-team-label{flex-direction:column;justify-content:center;text-align:center;gap:5px;min-width:0}
+ .comp-teams .gb-team-label span:last-child{text-align:center;overflow-wrap:anywhere;min-width:0}
+ .comp-teams .gb-small-crest{width:32px;height:32px;margin:0}
+ .comp-result{padding:8px 2px}
+ .gb-match-stadium .fixture-stadium-photo{height:auto;aspect-ratio:2.7;max-width:100%}
+ footer{padding:0 14px 18px;font-size:13px}
+ .footer-actions{gap:4px 14px}
+ .footer-actions button,.footer-actions a{min-height:44px;display:inline-flex;align-items:center}
+ dialog{max-width:calc(100vw - 24px);width:min(92vw,550px);padding:18px;max-height:85dvh;overflow:auto}
+ dialog input[type=file]{max-width:100%}
+ dialog .actions button,.primary,.secondary{min-height:44px}
+}
+@media(max-width:360px){
+ .brand-name{font-size:20px}
+ .brand img{width:52px;height:52px}
+ .languages button{min-width:32px}
+ .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gb-season-mobile-card>summary{padding:10px 8px;gap:5px}
+ .gb-season-mobile-overview{gap:4px}
+ .gb-season-mobile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+`;
+document.head.append(mobileCSS);
+function enhanceTables(){
+ for(const box of document.querySelectorAll(".comp-scroll")){
+  if(!box.querySelector(".comp-table")||box.querySelector(".gb-mobile-table-toggle"))continue;
+  const btn=document.createElement("button");btn.type="button";btn.className="gb-mobile-table-toggle";
+  const setLabel=()=>{const full=box.classList.contains("gb-mobile-full"),en=document.documentElement.lang==="en";btn.textContent=full?(en?"Compact table":"Kompakte Tabelle"):(en?"Show all columns":"Alle Spalten anzeigen");btn.setAttribute("aria-expanded",String(full))};
+  btn.addEventListener("click",()=>{box.classList.toggle("gb-mobile-full");setLabel()});setLabel();box.prepend(btn);
+ }
+}
+const original=root.GB_renderCompetitions;
+if(typeof original==="function"){root.GB_renderCompetitions=function(...args){const result=original.apply(this,args);enhanceTables();return result};}
+enhanceTables();
+const compPanel=document.getElementById("comp-panel");
+if(compPanel)new MutationObserver(enhanceTables).observe(compPanel,{childList:true,subtree:true});
 })(typeof window==="undefined"?globalThis:window);
