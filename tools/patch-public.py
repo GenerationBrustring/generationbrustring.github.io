@@ -16,4 +16,8 @@ if marker not in s:
     anchor='window.GB_asset=p=>window.GB_PUBLIC_MEDIA[p]||p;\n</script>'
     if anchor not in s: raise RuntimeError("Unexpected public data bootstrap")
     s=s.replace(anchor,anchor+marker,1)
+nav='<script src="home-navigation.js?v=1"></script>'
+if nav not in s:
+    if s.count("</body>")!=1: raise RuntimeError("Unexpected public HTML")
+    s=s.replace("</body>",nav+"</body>",1)
 p.write_text(s,encoding="utf-8")
