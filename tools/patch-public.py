@@ -1,3 +1,47 @@
+# Install the verified Generation Brustring static release, if present.
+from pathlib import Path
+import hashlib
+import io
+import shutil
+import subprocess
+import sys
+import tarfile
+
+release = Path("tools/.release-v38")
+if release.is_dir():
+    parts = sorted(release.glob("part-*"))
+    assert len(parts) == 21, "Incomplete release"
+    archive = b"".join(p.read_bytes() for p in parts)
+    assert hashlib.sha256(archive).hexdigest() == "78a32bb1180c61b68c8dd1f1adbc9a3b7c2d61373df27a24e033124615040e33", "Release checksum mismatch"
+    paths = []
+    with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as bundle:
+        for member in bundle.getmembers():
+            path = Path(member.name)
+            assert not path.is_absolute() and ".." not in path.parts, "Unsafe release path"
+            if member.isdir():
+                path.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with bundle.extractfile(member) as source, path.open("wb") as target:
+                    shutil.copyfileobj(source, target)
+                paths.append(str(path))
+            else:
+                raise RuntimeError("Unexpected release entry")
+    assert len(paths) == 188 and "index.html" in paths, "Incomplete website"
+    Path(".nojekyll").touch()
+    Path("navigation-version.txt").write_text("v38 – 2027-06-27\n", encoding="utf-8")
+    shutil.rmtree(release)
+    subprocess.run(["git","add","-A","--",*paths,".nojekyll","navigation-version.txt",str(release)],check=True)
+    print("Installed and staged the checked 188-file static release.")
+    sys.exit(0)
+
+# The old HTML-patching workflow is obsolete once the split-file release exists.
+if Path("autosync-initial-2027-06-27.json").exists():
+    print("Current static website already installed.")
+    sys.exit(0)
+
+# Legacy fallback for older monolithic versions:
+
 from pathlib import Path
 import re
 p=Path("index.html")
