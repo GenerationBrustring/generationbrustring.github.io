@@ -1,0 +1,73 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stories | Generation Brustring</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f1f1;color:#151515;font:16px Arial,sans-serif;--red:#df001f}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #df001f;outline-offset:3px}.story-header{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:4px solid #df001f;padding:18px max(16px,calc((100vw - 1012px)/2));gap:16px}.story-header a{font-weight:bold}.story-header button{background:#fff;border:1px solid #ddd;border-radius:4px;padding:10px;font-weight:bold;cursor:pointer}.story-header button[aria-pressed=true]{color:#df001f}.gb-story-hero{background:#141414}.gb-story-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#161616 55%,#6f0010);z-index:-1}
+#stories-page[hidden]{display:none}
+.gb-stories-shell{max-width:1060px;margin:0 auto;padding:32px 24px 48px}
+.gb-story-section-heading{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.gb-story-section-heading h1{font:700 40px/1 Barlow,Arial,sans-serif;margin:0}
+.gb-story-section-heading span,.gb-story-source{color:#69696c;font-size:14px}
+.gb-story-article{overflow:hidden;background:white;border:1px solid #dedee0;border-radius:10px;box-shadow:0 3px 12px #0000000a}
+.gb-story-hero{position:relative;min-height:320px;display:flex;align-items:flex-end;color:#fff;background:#151515;isolation:isolate}
+.gb-story-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gb-story-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#000e 0%,#0007 65%,#0003)}
+.gb-story-hero-copy{padding:38px;max-width:800px}
+.gb-story-kicker{font-weight:600;font-size:14px;margin:0 0 12px}
+.gb-story-hero h2{font:700 clamp(38px,6vw,70px)/.98 Barlow,Arial,sans-serif;text-transform:uppercase;margin:0 0 16px}
+.gb-story-hero-copy>p:last-child{font-size:17px;line-height:1.55;margin:0}
+.gb-story-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:24px;padding:26px 26px 10px}
+.gb-story-score>div{display:grid;justify-items:center;gap:8px;font:700 22px Barlow,Arial,sans-serif}
+.gb-story-score img{width:80px;height:80px;object-fit:contain}
+.gb-story-score>b{font:700 clamp(42px,8vw,75px)/1 Barlow,Arial,sans-serif;color:var(--red,#df001f);white-space:nowrap}
+.gb-story-goals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;color:#444;padding:5px 16px 24px;border-bottom:1px solid #e8e8e8;font-size:15px}
+.gb-story-body{max-width:760px;margin:auto;padding:28px 30px 38px;line-height:1.7}
+.gb-story-body p{margin:0 0 18px;font-size:16px}
+.gb-story-body .gb-story-lead{font-size:19px;font-weight:600;line-height:1.55}
+.gb-story-body h3{font:700 28px/1.1 Barlow,Arial,sans-serif;margin:28px 0 12px}
+.gb-story-stats{background:#f6f6f6;border-radius:7px;padding:18px 22px;margin:25px 0}
+.gb-story-stats h3{margin:0 0 14px}
+.gb-story-stat-head{display:flex;justify-content:space-between;font-size:14px;color:#555}
+.gb-story-stat{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:6px;border-top:1px solid #dedee1;padding:9px 0;text-align:center;font-size:15px}
+.gb-story-stat b:first-child{text-align:left}.gb-story-stat b:last-child{text-align:right}
+.gb-story-body .gb-story-source{font-size:13px;margin:30px 0 0}
+.gb-story-teaser{max-width:1600px;margin:0 auto 28px;padding:0 32px}
+.gb-story-teaser a{display:flex;align-items:center;gap:18px;background:white;border:1px solid #ddd;border-left:5px solid var(--red,#df001f);border-radius:8px;padding:20px 24px}
+.gb-story-teaser a:hover{border-color:var(--red,#df001f)}
+.gb-story-teaser .gb-story-teaser-title{display:block;font:700 25px/1.15 Barlow,Arial,sans-serif;margin:5px 0}
+.gb-story-teaser small{color:#6b6b70;font-size:13px}
+.gb-story-teaser .gb-story-teaser-score{font:700 36px/1 Barlow,Arial,sans-serif;color:var(--red,#df001f);margin-left:auto;white-space:nowrap}
+@media(max-width:850px){.header-inner .nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.gb-stories-shell{padding:20px 12px 30px}.gb-story-section-heading h1{font-size:32px}.gb-story-hero{min-height:300px}.gb-story-hero-copy{padding:24px 20px}.gb-story-hero h2{font-size:42px}.gb-story-hero-copy>p:last-child{font-size:15px}.gb-story-score{gap:9px;padding:20px 10px 10px}.gb-story-score img{width:55px;height:55px}.gb-story-score>div{font-size:17px;line-height:1.05}.gb-story-body{padding:23px 18px 28px}.gb-story-body .gb-story-lead{font-size:18px}.gb-story-stats{padding:16px 12px}.gb-story-teaser{padding:0 12px;margin-bottom:18px}.gb-story-teaser a{padding:15px 12px;gap:10px}.gb-story-teaser .gb-story-teaser-title{font-size:22px}.gb-story-teaser .gb-story-teaser-score{font-size:29px}}
+@media(max-width:380px){.header-inner .nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body><header class="story-header"><a href="../" data-de="GENERATION BRUSTRING · Vereinsheft" data-en="GENERATION BRUSTRING · Club journal">GENERATION BRUSTRING · Vereinsheft</a><div><button data-lang="de" aria-pressed="true">DE</button> <button data-lang="en" aria-pressed="false">EN</button></div></header><main><section class="gb-stories-shell" aria-label="Stories">
+  <div class="gb-story-section-heading"><h1 data-de="STORIES" data-en="STORIES">STORIES</h1><span>2026/27</span></div>
+  <article class="gb-story-article" id="bayern-2027-01-23">
+    <div class="gb-story-hero">
+      
+      <div class="gb-story-hero-copy">
+        <p class="gb-story-kicker" data-de="Bundesliga · 23. Januar 2027" data-en="Bundesliga · 23 January 2027">Bundesliga · 23. Januar 2027</p>
+        <h2 data-de="Zwei Abgänge. Zwei Tore. Drei Punkte." data-en="Two departures. Two goals. Three points.">Zwei Abgänge. Zwei Tore. Drei Punkte.</h2>
+        <p data-de="Der VfB schlägt den FC Bayern – ausgerechnet nach den Wechseln von Angelo Stiller und Jamie Leweling nach München." data-en="VfB beat Bayern – just after Angelo Stiller and Jamie Leweling moved to Munich.">Der VfB schlägt den FC Bayern – ausgerechnet nach den Wechseln von Angelo Stiller und Jamie Leweling nach München.</p>
+      </div>
+    </div>
+    <div class="gb-story-score"><div><strong>VfB Stuttgart</strong></div><b>2 : 0</b><div><strong>FC Bayern München</strong></div></div>
+    <div class="gb-story-goals"><span>23′ Newertton</span><span>90′ Leo Sauer</span></div>
+    <div class="gb-story-body">
+      <p class="gb-story-lead" data-de="60.058 Zuschauer erleben in der MHP Arena einen Heimsieg, der angesichts der Vorgeschichte besonders gut tut. Nach den Abgängen zweier wichtiger Spieler gewinnt die Mannschaft von Joris Wieland gegen deren neuen Verein." data-en="60,058 spectators at the MHP Arena witness a particularly satisfying home win. After losing two key players, Joris Wieland’s side defeats their new club.">60.058 Zuschauer erleben in der MHP Arena einen Heimsieg, der angesichts der Vorgeschichte besonders gut tut. Nach den Abgängen zweier wichtiger Spieler gewinnt die Mannschaft von Joris Wieland gegen deren neuen Verein.</p>
+      <h3 data-de="Der Neuzugang trifft" data-en="The new signing scores">Der Neuzugang trifft</h3>
+      <p data-de="In der 23. Minute erzielt ausgerechnet Newertton die Stuttgarter Führung nach Vorlage von Bilal El Khannouss. Der Brasilianer war für acht Millionen Euro von Schachtar Donezk als Nachfolger von Leweling gekommen. Gegen den FC Bayern setzt er bereits ein wichtiges sportliches Zeichen." data-en="In the 23rd minute, Newertton puts Stuttgart ahead from Bilal El Khannouss’s assist. The Brazilian had arrived from Shakhtar Donetsk for €8 million as Leweling’s replacement. Against Bayern, he makes an immediate impact.">In der 23. Minute erzielt ausgerechnet Newertton die Stuttgarter Führung nach Vorlage von Bilal El Khannouss. Der Brasilianer war für acht Millionen Euro von Schachtar Donezk als Nachfolger von Leweling gekommen. Gegen den FC Bayern setzt er bereits ein wichtiges sportliches Zeichen.</p>
+      <h3 data-de="Effizienz statt Ballbesitz" data-en="Efficiency over possession">Effizienz statt Ballbesitz</h3>
+      <p data-de="Bayern hat deutlich mehr Ballbesitz (68 Prozent), mehr Abschlüsse und einen höheren xG-Wert. Doch Stuttgart bringt vier seiner fünf Schüsse aufs Tor, lässt keinen Gegentreffer zu und bleibt bis zum Ende gefährlich. In der 90. Minute macht Leo Sauer nach Vorlage von Ermedin Demirović den Heimsieg perfekt." data-en="Bayern have considerably more possession (68%), more shots and a higher xG total. But Stuttgart put four of their five shots on target, keep a clean sheet and remain dangerous until the end. In the 90th minute, Leo Sauer seals the home win from Ermedin Demirović’s assist.">Bayern hat deutlich mehr Ballbesitz (68 Prozent), mehr Abschlüsse und einen höheren xG-Wert. Doch Stuttgart bringt vier seiner fünf Schüsse aufs Tor, lässt keinen Gegentreffer zu und bleibt bis zum Ende gefährlich. In der 90. Minute macht Leo Sauer nach Vorlage von Ermedin Demirović den Heimsieg perfekt.</p>
+      <div class="gb-story-stats"><h3 data-de="Das Spiel in Zahlen" data-en="The match in numbers">Das Spiel in Zahlen</h3>
+        <div class="gb-story-stat-head"><strong>VfB</strong><strong>FCB</strong></div>
+        <div class="gb-story-stat"><b>32 %</b><span data-de="Ballbesitz" data-en="Possession">Ballbesitz</span><b>68 %</b></div>
+        <div class="gb-story-stat"><b>5</b><span data-de="Schüsse" data-en="Shots">Schüsse</span><b>10</b></div>
+        <div class="gb-story-stat"><b>4</b><span data-de="Schüsse aufs Tor" data-en="Shots on target">Schüsse aufs Tor</span><b>4</b></div>
+        <div class="gb-story-stat"><b>1,25</b><span>xG</span><b>1,59</b></div>
+        <div class="gb-story-stat"><b>2</b><span data-de="Großchancen" data-en="Big chances">Großchancen</span><b>2</b></div>
+      </div>
+      <h3 data-de="Ein Sieg mit Vorgeschichte" data-en="A win with a backstory">Ein Sieg mit Vorgeschichte</h3>
+      <p data-de="Jamie Leweling wird im Bayern-Trikot zum Spieler des Spiels gewählt, Angelo Stiller läuft in der Münchner Innenverteidigung auf. Die drei Punkte bleiben dennoch in Stuttgart. Der Sieg ersetzt nicht die sportliche Qualität der beiden Abgänge, zeigt aber, dass die Mannschaft auch nach den Veränderungen im Winter gegen einen starken Gegner bestehen kann." data-en="Jamie Leweling earns the player-of-the-match award in a Bayern shirt, while Angelo Stiller plays in Munich’s central defence. Yet the three points stay in Stuttgart. The win does not erase the loss of their quality, but it shows that the team can compete against a strong opponent after the winter changes.">Jamie Leweling wird im Bayern-Trikot zum Spieler des Spiels gewählt, Angelo Stiller läuft in der Münchner Innenverteidigung auf. Die drei Punkte bleiben dennoch in Stuttgart. Der Sieg ersetzt nicht die sportliche Qualität der beiden Abgänge, zeigt aber, dass die Mannschaft auch nach den Veränderungen im Winter gegen einen starken Gegner bestehen kann.</p>
+      <p class="gb-story-source" data-de="Grundlage: FM27-Spielstand · Saison 2026/27" data-en="Source: FM27 save · 2026/27 season">Grundlage: FM27-Spielstand · Saison 2026/27</p>
+    </div>
+  </article>
+</section>
+</main><script>function lang(v){document.documentElement.lang=v;document.querySelectorAll('[data-de]').forEach(x=>x.textContent=x.dataset[v]);document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lang===v)));try{localStorage.setItem('generation-brustring-language',v)}catch{}}document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>lang(x.dataset.lang));try{lang(localStorage.getItem('generation-brustring-language')==='en'?'en':'de')}catch{}</script></body></html>
