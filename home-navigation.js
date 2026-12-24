@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const tr=(de,en)=>document.documentElement.lang==="en"?en:de;
 const css=document.createElement("style");
-css.textContent=".gb-home-detail{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;margin-top:8px;border-top:1px solid #e6e6e6;color:#ae0020;font-size:14px;font-weight:700;line-height:1.35}.gb-home-detail::after{content:'›';font-size:23px;line-height:1;color:#ae0020}.gb-home-detail:hover{text-decoration:underline}.match-card .gb-home-detail{padding:14px 24px;margin:0}.gb-home-click{cursor:pointer}.gb-jump-target{scroll-margin-top:24px}.gb-match-focus{outline:2px solid #d40020;outline-offset:-2px;border-radius:4px}.gb-home-detail:focus-visible{outline-offset:2px}";
+css.textContent=".gb-home-detail{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;margin-top:8px;border-top:1px solid #e6e6e6;color:#ae0020;font-size:14px;font-weight:700;line-height:1.35}.gb-home-detail:hover{text-decoration:underline}.match-card .gb-home-detail{padding:14px 24px;margin:0}.gb-home-click{cursor:pointer}.gb-jump-target{scroll-margin-top:24px}.gb-match-focus{outline:2px solid #d40020;outline-offset:-2px;border-radius:4px}.gb-home-detail:focus-visible{outline-offset:2px}";
 css.textContent+='.dashboard .table-scroll th{padding:5px 4px;font-size:13px}.dashboard .table-scroll td{padding:4px 4px;font-size:14px;line-height:20px}.dashboard .table-scroll .gb-small-crest{width:20px;height:20px;margin-right:6px;vertical-align:middle}.dashboard .table-scroll .empty-table td{padding:16px 4px}.bundesliga .comp-table th,.bundesliga .comp-table td{padding:5px 9px;line-height:20px}.bundesliga .comp-table .gb-small-crest{width:20px;height:20px;margin-right:6px;vertical-align:middle}';
 document.head.append(css);
 const matchCard=document.querySelector(".match-card"),tableCard=$("league")?.closest("article");
@@ -38,9 +38,8 @@ let activeHash="";
 function focusRoute(){
  const raw=location.hash;
  if(raw===activeHash)return;
- activeHash=raw;
  const [,comp,view,day]=raw.slice(1).split("/");
- if(!["bundesliga","dfbpokal","championsleague"].includes(comp)||!["tabelle","spiel"].includes(view))return;
+ if(!["bundesliga","dfbpokal","championsleague"].includes(comp)||!["tabelle","spiel"].includes(view)){activeHash="";return;}
  requestAnimationFrame(()=>{
   if(location.hash!==raw||$("competitions-page")?.hidden)return;
   const panel=$("comp-panel"),sections=panel?.querySelectorAll(".comp-content > .comp-section");
@@ -49,9 +48,9 @@ function focusRoute(){
   if(view==="spiel"&&/^\d{4}-\d{2}-\d{2}$/.test(day||"")){
    const display=day.split("-").reverse().join(".");
    const row=[...target.querySelectorAll(".comp-match")].find(r=>r.querySelector("time")?.textContent.trim()===display);
-   if(row){target=row;row.classList.add("gb-match-focus");}
+   if(row){target=row;row.classList.add("gb-match-focus");}else return;
   }
-  target.classList.add("gb-jump-target");target.scrollIntoView({block:"start",behavior:"auto"});
+  activeHash=raw;target.classList.add("gb-jump-target");target.scrollIntoView({block:"start",behavior:"auto"});
  });
 }
 const originalMatch=root.GB_matchMedia;
@@ -92,7 +91,7 @@ if(typeof document==="undefined")return;
 const style=document.createElement("style");
 style.textContent=".gb-season-wrap{display:grid;gap:12px;margin-top:12px}.gb-season-scroll{overflow:auto}.gb-season-table{border-collapse:collapse;min-width:620px;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.gb-season-table td,.gb-season-table th{padding:7px 8px;text-align:right;white-space:nowrap;line-height:19px;border-bottom:1px solid #e6e6e6}.gb-season-table td:first-child,.gb-season-table th:first-child{text-align:left;width:auto}.gb-season-table th{font-weight:600;background:#f5f5f5}.gb-season-total{font-weight:700;background:#fff0f2}.gb-season-title{font-size:16px;margin:6px 0 0}.gb-season-meta{font-size:13px;color:#666;margin:0}.gb-season-metrics{font-size:14px;min-width:540px}";
 document.head.append(style);
-function currentData(){if(root.GB_PUBLIC_DATA)return root.GB_PUBLIC_DATA;try{return JSON.parse(localStorage.getItem("generation-brustring-data")||"null")}catch{return null}}
+function currentData(){if(root.GB_PUBLIC_DATA)return root.GB_PUBLIC_DATA;if(root.GB_currentHome)return root.GB_currentHome();try{return JSON.parse(localStorage.getItem("generation-brustring-data")||"null")}catch{return null}}
 const node=(tag,text,cls)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;if(cls)a.className=cls;return a};
 const label=(k,r,season)=>({overall:tr("Gesamt (Verein)","Overall (club)"),league:r.firstTeam&&season==="2026/27"?"Bundesliga":tr("Liga","League"),cup:tr("Nationaler Pokal","Domestic cup"),continental:r.firstTeam&&season==="2026/27"?"Champions League":tr("Europapokal","Continental"),non_competitive:tr("Testspiele","Friendlies")})[k];
 const fmt=(v,k)=>v==null?"—":new Intl.NumberFormat(document.documentElement.lang==="en"?"en-GB":"de-DE",{minimumFractionDigits:k==="average_rating"?2:0,maximumFractionDigits:k==="average_rating"?2:1}).format(v)+(k?.endsWith("_percent")?" %":"");
@@ -163,8 +162,8 @@ mobileCSS.textContent=`
  .brand-name{font-size:23px}
  .brand-year{font-size:16px}
  .languages button{min-width:40px;min-height:44px}
- .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;min-width:0;gap:0;overflow:visible;padding:0}
- .nav a{min-height:48px;height:auto;justify-content:center;text-align:center;white-space:normal;line-height:1.12;font-size:15px;padding:8px 3px}
+ .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:auto;min-width:0;gap:0;overflow:visible;padding:0}
+ .nav a{min-height:48px;height:auto;justify-content:center;text-align:center;white-space:normal;line-height:1.12;font-size:14px;padding:8px 3px}
  .nav a[aria-current=page]:after{height:3px}
  .hero h1{font-size:clamp(35px,10.8vw,68px)}
  .dashboard{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
@@ -257,7 +256,7 @@ mobileCSS.textContent=`
  .brand-name{font-size:20px}
  .brand img{width:52px;height:52px}
  .languages button{min-width:32px}
- .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav{grid-template-columns:repeat(5,minmax(0,1fr))}.nav a{font-size:12px;padding:8px 1px}
  .gb-season-mobile-card>summary{padding:10px 8px;gap:5px}
  .gb-season-mobile-overview{gap:4px}
  .gb-season-mobile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -297,3 +296,15 @@ root.GB_crest=function(container,id,name){
 if(typeof builtin==="function")root.GB_builtinMedia=function(kind,id,name){return kind==="Wappen"&&matches(id,name)?src:builtin.apply(this,arguments)};
 root.GB_refreshMatchMedia?.();
 })(typeof window==="undefined"?globalThis:window);
+
+;(function(){
+ if(typeof document==="undefined")return;
+ const home=document.getElementById("story-vfb-crest"),away=document.getElementById("story-bayern-crest");
+ if(home)window.GB_crest?.(home,null,"VfB Stuttgart");
+ if(away)window.GB_crest?.(away,"914","FC Bayern München");
+ for(const row of document.querySelectorAll(".gb-story-stat")){
+  const values=[...row.querySelectorAll("b")].map(b=>Number(b.textContent.replace("%","").trim().replace(",",".")));
+  if(values.length!==2||values.some(v=>!Number.isFinite(v)||v<0)||values[0]+values[1]===0)continue;
+  const bar=document.createElement("div");bar.className="gb-story-stat-bar";bar.setAttribute("aria-hidden","true");const a=document.createElement("span"),b=document.createElement("span");a.style.flexGrow=String(values[0]);b.style.flexGrow=String(values[1]);bar.append(a,b);row.append(bar);
+ }
+})();

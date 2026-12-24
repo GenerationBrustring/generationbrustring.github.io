@@ -1,0 +1,37 @@
+#stories-page[hidden]{display:none}
+.gb-stories-shell{max-width:1060px;margin:0 auto;padding:32px 24px 48px}
+.gb-story-section-heading{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.gb-story-section-heading h1{font:700 40px/1 Barlow,Arial,sans-serif;margin:0}
+.gb-story-section-heading span,.gb-story-source{color:#69696c;font-size:14px}
+.gb-story-article{overflow:hidden;background:white;border:1px solid #dedee0;border-radius:10px;box-shadow:0 3px 12px #0000000a}
+.gb-story-hero{position:relative;min-height:320px;display:flex;align-items:flex-end;color:#fff;background:#151515;isolation:isolate}
+.gb-story-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gb-story-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#000e 0%,#0007 65%,#0003)}
+.gb-story-hero-copy{padding:38px;max-width:800px}
+.gb-story-kicker{font-weight:600;font-size:14px;margin:0 0 12px}
+.gb-story-hero h2{font:700 clamp(38px,6vw,70px)/.98 Barlow,Arial,sans-serif;text-transform:uppercase;margin:0 0 16px}
+.gb-story-hero-copy>p:last-child{font-size:17px;line-height:1.55;margin:0}
+.gb-story-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:24px;padding:26px 26px 10px}
+.gb-story-score>div{display:grid;justify-items:center;gap:8px;font:700 22px Barlow,Arial,sans-serif}
+.gb-story-score img{width:80px;height:80px;object-fit:contain}
+.gb-story-score>b{font:700 clamp(42px,8vw,75px)/1 Barlow,Arial,sans-serif;color:var(--red,#df001f);white-space:nowrap}
+.gb-story-goals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;color:#444;padding:5px 16px 24px;border-bottom:1px solid #e8e8e8;font-size:15px}
+.gb-story-body{max-width:760px;margin:auto;padding:28px 30px 38px;line-height:1.7}
+.gb-story-body p{margin:0 0 18px;font-size:16px}
+.gb-story-body .gb-story-lead{font-size:19px;font-weight:600;line-height:1.55}
+.gb-story-body h3{font:700 28px/1.1 Barlow,Arial,sans-serif;margin:28px 0 12px}
+.gb-story-stats{background:#f6f6f6;border-radius:7px;padding:18px 22px;margin:25px 0}
+.gb-story-stats h3{margin:0 0 14px}
+.gb-story-stat-head{display:flex;justify-content:space-between;font-size:14px;color:#555}
+.gb-story-stat{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:6px;border-top:1px solid #dedee1;padding:9px 0;text-align:center;font-size:15px}
+.gb-story-stat b:first-child{text-align:left}.gb-story-stat b:last-child{text-align:right}
+.gb-story-body .gb-story-source{font-size:13px;margin:30px 0 0}
+.gb-story-teaser{max-width:1600px;margin:0 auto 28px;padding:0 32px}
+.gb-story-teaser a{display:flex;align-items:center;gap:18px;background:white;border:1px solid #ddd;border-left:5px solid var(--red,#df001f);border-radius:8px;padding:20px 24px}
+.gb-story-teaser a:hover{border-color:var(--red,#df001f)}
+.gb-story-teaser .gb-story-teaser-title{display:block;font:700 25px/1.15 Barlow,Arial,sans-serif;margin:5px 0}
+.gb-story-teaser small{color:#6b6b70;font-size:13px}
+.gb-story-teaser .gb-story-teaser-score{font:700 36px/1 Barlow,Arial,sans-serif;color:var(--red,#df001f);margin-left:auto;white-space:nowrap}
+@media(max-width:850px){.header-inner .nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.gb-stories-shell{padding:20px 12px 30px}.gb-story-section-heading h1{font-size:32px}.gb-story-hero{min-height:300px}.gb-story-hero-copy{padding:24px 20px}.gb-story-hero h2{font-size:42px}.gb-story-hero-copy>p:last-child{font-size:15px}.gb-story-score{gap:9px;padding:20px 10px 10px}.gb-story-score img{width:55px;height:55px}.gb-story-score>div{font-size:17px;line-height:1.05}.gb-story-body{padding:23px 18px 28px}.gb-story-body .gb-story-lead{font-size:18px}.gb-story-stats{padding:16px 12px}.gb-story-teaser{padding:0 12px;margin-bottom:18px}.gb-story-teaser a{padding:15px 12px;gap:10px}.gb-story-teaser .gb-story-teaser-title{font-size:22px}.gb-story-teaser .gb-story-teaser-score{font-size:29px}}
+@media(max-width:380px){.header-inner .nav{grid-template-columns:repeat(3,minmax(0,1fr))}}

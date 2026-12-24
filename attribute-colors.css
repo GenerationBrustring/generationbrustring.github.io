@@ -1,0 +1,13 @@
+/* Existing FM palette, shared across senior, academy and intake profiles. */
+:root{
+  --fm-attribute-low:#000000;
+  --fm-attribute-mid:#ffdc43;
+  --fm-attribute-high:#65df65;
+  --fm-attribute-dark:#1b3037;
+}
+.fm-attribute-value{font-variant-numeric:tabular-nums;font-weight:800;border:1px solid transparent;border-radius:4px;text-align:center;line-height:1.2}
+.fm-attribute-value[data-level=low]{color:var(--fm-attribute-low);background:#eee}
+.fm-attribute-value[data-level=mid]{color:var(--fm-attribute-mid);background:var(--fm-attribute-dark)}
+.fm-attribute-value[data-level=high]{color:var(--fm-attribute-high);background:var(--fm-attribute-dark);border-color:var(--fm-attribute-high)}
+.attribute-row strong.fm-attribute-value{text-align:center;padding:2px 0}
+.intake-profile-row strong.fm-attribute-value{font-weight:800}

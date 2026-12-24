@@ -1,0 +1,91 @@
+/* Whole-journal polish. Keep established VfB colours, real media and FM data. */
+:root{--surface:#f1f1f1}
+:where(button,select,input,a,summary):focus-visible{outline:2px solid #d40020;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+img{max-width:100%}
+.dashboard .tile{box-shadow:0 2px 6px #0000000a}
+.dashboard .form-card .form-body{padding-top:12px;gap:10px}
+.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-top:1px solid var(--line);margin-top:5px;padding-top:12px}
+.form-summary>div{display:grid;justify-items:center;gap:3px;border-right:1px solid var(--line);min-width:0}
+.form-summary>div:last-child{border:0}
+.form-summary strong{font:700 29px/1 Barlow; font-variant-numeric:tabular-nums}
+.form-summary strong[data-result=W]{color:#087b28}.form-summary strong[data-result=D]{color:#666}.form-summary strong[data-result=L]{color:#b00019}
+.form-summary span{font-size:.82rem;color:#666;text-align:center;overflow-wrap:anywhere}
+.dashboard .table-card tr.own{font-weight:700}
+.dashboard .table-card tbody tr:not(.own):nth-child(even){background:#fafafa}
+.dashboard .table-card .gb-table-club{white-space:normal;overflow-wrap:break-word}
+.dashboard .table-card td:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+@media(min-width:851px){
+ .dashboard{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"match table" "form table";grid-template-rows:auto 1fr;align-items:stretch}
+ .dashboard .match-card{grid-area:match}
+ .dashboard .form-card{grid-area:form;min-height:156px}
+ .dashboard .table-card{grid-area:table;grid-column:auto}
+ .dashboard .table-card .table-scroll{flex:1}
+ .dashboard .table-card .table-scroll th,.dashboard .table-card .table-scroll td{padding:7px 8px;font-size:15px}
+ .dashboard .table-card .gb-home-detail{margin-top:auto}
+ .dashboard .match-card .fixture-stadium-photo{aspect-ratio:3.1;max-height:230px}
+ .roster-page .roster-sidebar{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;scrollbar-width:thin;padding:2px}
+ .roster-search-box{position:sticky;top:0;background:var(--surface);z-index:1;padding:2px 0}
+ .roster-search-input{width:100%;min-height:44px;background:white;border:1px solid #d4d4d4;border-radius:6px;padding:10px 12px;color:#191919;font:15px Inter,Arial}
+ .roster-search-empty{font-size:14px;color:#666;margin:7px}
+}
+@media(max-width:850px){.dashboard .form-card{min-height:0}.form-summary{padding-bottom:4px}}
+/* Compact fixture rows; preserve the photo and source indicator. */
+.comp-match-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
+.comp-match-filters{display:flex;gap:6px;flex-wrap:wrap}
+.comp-filter-button,.comp-photo-toggle{background:#fff;border:1px solid #d9d9d9;border-radius:5px;color:#555;font-size:14px;font-weight:650;padding:9px 12px;min-height:42px}
+.comp-filter-button[aria-pressed=true]{background:var(--wash);border-color:var(--accent);color:var(--deep)}
+.comp-photo-toggle{color:var(--deep)}
+.comp-match .comp-result{border-radius:5px}
+.comp-match[data-state=upcoming] .comp-result{background:#f1f1f1;color:#6b6b70}
+.comp-match:nth-child(even){background:#fcfcfc}
+.comp-fixtures.comp-no-photos .fixture-stadium-photo{display:none!important}
+.comp-fixtures .gb-match-stadium{display:flex;align-items:center;justify-content:center;gap:12px;margin:9px 0 0;text-align:left}
+.comp-fixtures .comp-venue-text{display:grid;gap:3px}
+.comp-fixtures .gb-match-stadium .fixture-stadium-photo{width:132px;height:53px;aspect-ratio:auto;margin:0;border-radius:4px;flex-shrink:0;max-width:100%}
+.comp-fixtures .gb-match-stadium .fixture-stadium-photo:empty{display:none}
+.comp-fixtures .gb-venue-source{margin:0}
+.comp-fixtures .comp-team-label{min-width:0}
+.comp-teams .gb-small-crest{width:30px;height:30px;margin:0}
+.comp-teams .gb-team-label:first-child{justify-content:flex-end;text-align:right}
+.comp-teams .gb-team-label:last-child{justify-content:flex-start;text-align:left;flex-direction:row-reverse}
+.comp-teams .gb-team-label:last-child span:last-child{text-align:left}
+.comp-table tbody tr:not(.comp-own):nth-child(even){background:#fafafa}
+.comp-table td{font-variant-numeric:tabular-nums}
+.comp-table thead th{font-weight:700}
+.comp-scroll:focus-visible,.gb-season-scroll:focus-visible{outline-offset:-2px}
+@media(min-width:851px){
+ .comp-fixtures .comp-match{padding:13px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);align-items:center;gap:0 18px}
+ .comp-fixtures .comp-match-info{grid-column:1;grid-row:1;margin-bottom:5px}
+ .comp-fixtures .comp-teams{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)}
+ .comp-fixtures .gb-match-stadium{grid-column:2;grid-row:1/span 2;justify-content:flex-end;margin:0}
+ .comp-fixtures .comp-note{grid-column:1/-1;grid-row:3}
+ .comp-fixtures .comp-venue-text{flex:1;text-align:right;overflow-wrap:anywhere}
+ .comp-fixtures.comp-no-photos .comp-match{grid-template-columns:minmax(0,1fr) minmax(0,200px)}
+}
+@media(max-width:850px){
+ .comp-fixtures .comp-match-controls{padding:10px 8px}
+ .comp-filter-button,.comp-photo-toggle{font-size:13px;padding:8px 9px;min-height:44px}
+ .comp-fixtures .comp-teams .gb-team-label{flex-direction:column;text-align:center;justify-content:center}
+ .comp-fixtures .comp-teams .gb-team-label span:last-child{text-align:center}
+ .comp-fixtures .gb-match-stadium{justify-content:center}
+ .comp-fixtures .gb-match-stadium .fixture-stadium-photo{width:100px;height:46px}
+}
+/* A shared visual treatment for the first team and annual intake selectors. */
+#intake-profile-page .data-row strong{line-height:1.45}
+.intake-archive{position:sticky;top:14px}
+@media(max-width:850px){.intake-archive{position:static}}
+.gb-story-crest{width:80px;height:80px;display:grid;place-items:center}
+.gb-story-crest img{height:100%;width:100%;object-fit:contain}
+.gb-story-stat-bar{display:flex;grid-column:1/-1;gap:3px;height:5px;overflow:hidden;border-radius:4px}
+.gb-story-stat-bar span:first-child{background:var(--red)}
+.gb-story-stat-bar span:last-child{background:#8c929c}
+@media(max-width:560px){.gb-story-crest{width:55px;height:55px}}
+
+/* Season archive: current and archived competition data use the same layout. */
+.comp-season-control{display:grid;grid-template-columns:auto minmax(155px,220px);align-items:center;gap:6px 12px;justify-content:end}
+.comp-season-control label{font-size:14px;font-weight:700;color:#5b5b5f}
+.comp-season-control select{min-width:0;width:100%;font:600 16px Inter,Arial,sans-serif;padding:11px 36px 11px 14px;border:1px solid #d5d5d8;border-radius:5px;color:#191919;background:#fff;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-gradient(135deg,#666 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.comp-season-control select:focus-visible{outline:2px solid #d40020;outline-offset:3px}
+.comp-season-control #comp-season-date{grid-column:1/-1;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.comp-heading{align-items:stretch;flex-direction:column;gap:12px}.comp-season-control{justify-content:start;grid-template-columns:auto minmax(0,1fr)}.comp-season-control #comp-season-date{text-align:left}}

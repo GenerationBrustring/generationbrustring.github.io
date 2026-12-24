@@ -1,0 +1,101 @@
+/* Annual intake archive — a separate editorial view in the club journal. */
+.intake-page{max-width:1450px}
+.intake-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:26px}
+.intake-heading h1{margin:0 0 7px}.intake-heading p{margin:0;color:var(--muted)}
+.intake-page .primary,.intake-dialog .primary{background:var(--red);color:white;border:1px solid var(--red);border-radius:5px;padding:11px 16px;font-weight:700;min-height:44px}
+.intake-page .secondary,.intake-dialog .secondary{min-height:42px}
+.intake-layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:22px;align-items:start}
+.intake-archive{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.intake-archive>h2{font:700 21px Barlow;margin:0;padding:16px 17px;border-bottom:1px solid var(--line)}
+#intake-years{display:flex;flex-direction:column;padding:7px}
+.intake-year{display:flex;align-items:center;justify-content:space-between;text-align:left;background:white;border:0;border-left:3px solid transparent;padding:14px 12px;color:var(--dark);border-radius:4px;gap:8px}
+.intake-year strong{font:700 24px Barlow}.intake-year small{font-size:13px;color:var(--muted)}
+.intake-year[aria-pressed=true]{border-left-color:var(--red);background:#fff0f2;color:#ad0019}
+.intake-main{display:grid;gap:17px;min-width:0}
+.intake-banner{background:#19191b;color:white;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:27px 30px;border-top:7px solid var(--red)}
+.intake-season-label{font:700 17px Barlow;letter-spacing:1.2px;color:#e3e3e3}
+.intake-banner h2{font:700 clamp(38px,5vw,68px)/1 BarlowItalic,Barlow;margin:5px 0 8px;letter-spacing:-.7px}.intake-banner p{margin:0;color:#d0d0d0;font-size:14px}
+.intake-stat-group{display:flex;gap:25px;align-items:stretch}.intake-stat-group>div{border-left:1px solid #ffffff30;padding-left:22px;display:grid;gap:3px;white-space:nowrap}.intake-stat-group strong{font:700 43px/1 Barlow}.intake-stat-group span{font-size:14px;color:#ddd}
+.intake-notes,.intake-players{background:#fff;border:1px solid var(--line);border-radius:8px;padding:21px}
+.intake-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.intake-section-head h2{font:700 27px/1 Barlow;margin:0}.intake-actions{display:flex;flex-wrap:wrap;gap:8px}
+.intake-report-block{display:grid;gap:5px;margin:12px 0 0}.intake-report-block h3{margin:0;font:700 20px Barlow}.intake-report-block p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.intake-muted{color:var(--muted);font-size:14px;margin:0;line-height:1.5}
+.intake-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:13px}
+.intake-empty{grid-column:1/-1;border:1px dashed #d1d1d4;border-radius:7px;display:grid;justify-items:center;text-align:center;padding:32px 16px;gap:8px}
+.intake-empty h3{margin:0;font:700 24px Barlow}.intake-empty p{max-width:440px;margin:0;color:var(--muted);line-height:1.45}
+.intake-card{border:1px solid #e1e1e1;border-radius:7px;overflow:hidden;min-width:0;background:#fff;display:flex;flex-direction:column}
+.intake-card-head{background:#f8f8f8;border-top:5px solid var(--red);padding:17px 15px 13px;min-height:107px;display:flex;gap:12px;align-items:center}
+.intake-monogram{height:60px;width:60px;flex:0 0 60px;display:grid;place-items:center;background:#e8e8e8;color:#999;border-radius:5px;font:700 30px Barlow;letter-spacing:0}
+.intake-card-head h3{font:700 23px/1.05 Barlow;margin:0 0 6px;overflow-wrap:anywhere}.intake-card-head p{font-size:14px;margin:0;color:var(--muted)}
+.intake-card-body{padding:14px 15px;display:grid;gap:10px;flex:1}
+.intake-card-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.intake-card-meta small{display:block;color:var(--muted);font-size:13px;margin:0 0 3px}.intake-card-meta strong{font-size:14px;overflow-wrap:anywhere}
+.intake-chip{display:inline-flex;align-items:center;justify-self:start;padding:5px 8px;border-radius:4px;background:#ededed;font-size:13px;font-weight:700}.intake-chip[data-state=signed]{color:#166331;background:#e8f4eb}.intake-chip[data-state=watch]{color:#74520d;background:#fff4db}.intake-chip[data-state=declined]{color:#9d1226;background:#fbe7eb}
+.intake-card-body>p{margin:0;font-size:14px;white-space:pre-wrap;line-height:1.45;overflow-wrap:anywhere}
+.intake-attributes{border-top:1px solid var(--line);padding-top:10px}.intake-attributes summary{font-weight:700;font-size:14px;cursor:pointer}.intake-attr-grid{display:grid;grid-template-columns:1fr;gap:4px;margin-top:8px}.intake-attr-grid div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.intake-attr-grid b{font-size:14px}
+.intake-card-footer{display:flex;gap:6px;justify-content:space-between;margin-top:auto;border-top:1px solid var(--line);padding-top:10px}.intake-card-footer button{font-size:14px;padding:8px 9px}
+.intake-backup{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--muted)}.intake-status{margin:0;min-height:1em;font-size:14px;color:#356e43}.intake-status[data-error=true]{color:#ab0020}
+.intake-dialog{width:min(610px,calc(100vw - 24px));max-height:90vh;padding:24px;border:0;border-radius:9px;overflow:auto}
+.intake-dialog::backdrop{background:#0007}.intake-dialog .intake-section-head h2{font-size:28px}.intake-dialog .intake-close{font-size:23px;padding:2px 12px;line-height:1}
+#intake-fields{display:grid;gap:13px}.intake-field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}.intake-field input,.intake-field select,.intake-field textarea{font:inherit;font-weight:400;border:1px solid #c9c9cd;border-radius:4px;padding:10px;width:100%;background:#fff;color:#161616;min-height:43px}.intake-field textarea{min-height:92px;resize:vertical}
+.intake-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.intake-dialog-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.intake-dialog #intake-form-error{font-size:14px;color:#ad0019;margin:6px 0 0}
+.intake-picker{border:1px solid var(--line);max-height:270px;overflow:auto;border-radius:5px;display:grid;gap:1px}.intake-pick-row{display:flex;gap:9px;align-items:center;padding:10px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.intake-pick-row input{width:18px;height:18px;margin:0;flex-shrink:0}.intake-pick-row span{flex:1}.intake-pick-row small{color:var(--muted)}
+@media(max-width:1150px) and (min-width:851px){.header-inner{gap:10px}.nav{gap:11px}.nav a{font-size:15px}}
+@media(max-width:850px){.intake-layout{grid-template-columns:1fr;gap:14px}#intake-years{flex-direction:row;overflow-x:auto}.intake-year{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;flex-shrink:0}.intake-year[aria-pressed=true]{border-bottom-color:var(--red)}.intake-archive>h2{padding:10px 15px;font-size:18px}.intake-heading{margin-bottom:18px}.intake-banner{padding:21px}.intake-stat-group{gap:14px}.intake-stat-group>div{padding-left:12px}}
+@media(max-width:500px){.intake-heading{align-items:flex-start;flex-direction:column;gap:13px}.intake-heading .primary{width:100%}.intake-page{padding:19px 13px}.intake-banner{align-items:flex-start;flex-direction:column;gap:17px}.intake-stat-group>div{border-left:0;padding-left:0;padding-right:25px}.intake-stat-group strong{font-size:35px}.intake-notes,.intake-players{padding:15px}.intake-section-head .intake-actions{width:100%}.intake-section-head .intake-actions button{flex:1}.intake-grid{grid-template-columns:1fr}.intake-dialog{padding:16px}.intake-form-grid{grid-template-columns:1fr}.intake-dialog-footer button{flex:1}.intake-backup .intake-actions{width:100%}.intake-backup .intake-actions button{flex:1}}
+
+/* UID-linked intake portraits, with full-width image and stable frame. */
+.intake-portrait-frame{position:relative;aspect-ratio:1/1;overflow:hidden;background:#e6e6e6}
+.intake-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.intake-portrait-credit{position:absolute;bottom:5px;right:6px;padding:3px 6px;border-radius:3px;background:#fffE;color:#565656;font-size:11px}
+.intake-portrait-frame+.intake-card-head{min-height:76px;padding:12px 15px}
+
+/* Edited portrait assets already contain the photographic flag backdrop. */
+.intake-portrait-frame{background:#aaa}
+.intake-portrait{position:relative}
+.intake-profile-button{width:100%;font-weight:700;color:var(--red);text-align:center;align-self:start}
+
+/* The intake detail page uses the same roster profile components as the senior squad. */
+.intake-portrait-frame{display:block;color:inherit}
+.intake-name-link{color:inherit;text-decoration:none}
+.intake-name-link:hover{text-decoration:underline}
+#intake-profile-page .intake-detail-photo{aspect-ratio:1/1;object-fit:contain;object-position:center;background:#e6e5e5}
+.intake-detail-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.intake-detail-actions button{min-height:42px}
+.intake-detail-notes h3{margin:0 0 10px;font:700 24px BarlowItalic,Barlow}
+.intake-detail-notes p{white-space:pre-wrap;line-height:1.55;margin:0;font-size:1rem}
+#intake-profile-page .roster-note{font-size:.875rem;line-height:1.5}
+@media(min-width:981px){#intake-profile-page .attribute-row{font-size:clamp(.8rem,1.05vw,1rem)}}
+
+/* Compact cards: consistent data grid, status and separate scout assessment. */
+.intake-card-body{display:flex;flex-direction:column;gap:12px;padding:14px}
+.intake-card-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #e4e4e4;border-radius:6px;overflow:hidden}
+.intake-meta-cell{padding:9px 10px;min-width:0;border-bottom:1px solid #e4e4e4;background:#fafafa}
+.intake-meta-cell:nth-child(odd){border-right:1px solid #e4e4e4}
+.intake-meta-cell:nth-last-child(-n+2){border-bottom:0}
+.intake-meta-cell small,.intake-rating small{display:block;color:#65656a;font-size:.81rem;line-height:1.3;margin:0 0 4px}
+.intake-meta-cell strong,.intake-rating strong{display:block;color:#202023;font-size:.91rem;line-height:1.35;font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.intake-chip{align-self:flex-start;gap:6px}.intake-status-symbol{font-size:.92rem;line-height:1}
+.intake-rating{display:flex;align-items:center;gap:10px;min-height:59px;background:#fff9eb;border:1px solid #eadcba;border-radius:6px;padding:9px 10px}
+.intake-rating-symbol{color:#946915;font-size:1.45rem;line-height:1;flex-shrink:0}
+.intake-card-footer{margin-top:auto;padding-top:10px}
+.intake-profile-button{min-height:44px}
+.intake-scout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.intake-scout-section{min-width:0;border:1px solid #e3e3e3;border-radius:6px;padding:14px 15px;background:#fafafa;border-left:3px solid #aaa}
+.intake-scout-section[data-kind=strengths]{border-left-color:#398451;background:#f5faf6}
+.intake-scout-section[data-kind=development]{border-left-color:#bb831d;background:#fffbf2}
+.intake-scout-section[data-kind=role]{border-left-color:var(--red)}
+.intake-scout-section[data-kind=watch]{border-left-color:#b74646;background:#fff7f7}
+.intake-scout-section[data-kind=assessment]{grid-column:1/-1}
+.intake-scout-section h4{display:flex;align-items:center;gap:8px;font:700 19px/1.2 Barlow;margin:0 0 10px;color:#232323}
+.intake-scout-icon{width:24px;height:24px;flex-shrink:0;display:grid;place-items:center;background:#e8e8e8;color:#555;border-radius:4px;font:700 16px/1 Arial}
+[data-kind=strengths] .intake-scout-icon{color:#286d3d;background:#e1f1e4}
+[data-kind=development] .intake-scout-icon{color:#8e5c00;background:#f9edce}
+[data-kind=role] .intake-scout-icon,[data-kind=watch] .intake-scout-icon{color:#a5162a;background:#f6e1e4}
+.intake-scout-section ul{padding-left:17px;margin:0;line-height:1.55;font-size:.95rem;overflow-wrap:anywhere}
+.intake-scout-section li+li{margin-top:5px}
+#intake-profile-page .data-row .data-label{flex-shrink:1}
+@media(max-width:700px){.intake-scout-grid{grid-template-columns:1fr}}
+.intake-detail-actions{gap:8px;flex-wrap:wrap}
+#intake-scout-report{scroll-margin-top:18px}
+/* Avoid broken country names on intermediate desktop widths. */
+.intake-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr))}
+@media(max-width:500px){.intake-grid{grid-template-columns:1fr}}

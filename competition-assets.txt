@@ -1,0 +1,22 @@
+Bundesliga: competition mark as published in 1. FC Köln official website article, https://fc.de/aktuelles/news/fc-und-adidas-praesentieren-ausweichtrikot-2026-27
+DFB-Pokal: competition mark as published by FootyLogos, https://www.footylogos.com/logos/dfb-pokal-logo-footylogos
+UEFA Champions League: competition mark as published in The Sporting Blog, https://thesporting.blog/blog/record-revenue-uefa-club-finance-and-investment-landscape-report
+Marks used for noncommercial editorial identification in a private FM27 club magazine. Independent original interface.
+Torino FC logo: https://en.legaseriea.it/team/torino (official Lega Serie A club logo)
+Stadio Olimpico Grande Torino photo: https://www.torinofc.it/en/stadio/stadio-olimpico-grande-torino (official club photo, used only for matching stadium name)
+Stadium ID 43005752: FM community database identification https://www.fmsite.net/forums/topic/71451-fmsite-stadiumpack/ ; current venue name verified at https://www.torinofc.it/en/stadio/stadio-olimpico-grande-torino
+
+SG Sonnenhof Großaspach official club crest: https://www.sg94.de/fileadmin/media/3-Liga/Vereinslogos/Grossaspach-Sonnenhof-SG-NEU.png
+Club ID 8700474: https://sortitoutsi.net/football-manager-2024/team/8700474/grossaspach
+WIRmachenDRUCK Arena: https://www.sg94.de/stadion/dorfklub-erleben/wirmachendruck-arena/daten-fakten/ ; match-specific stadium identity confirmed by user-provided screenshot of the in-game fixture 23.08.2026.
+
+Stadium directory (real-world regular home grounds; not FM fixture confirmations):
+Bundesliga: https://www.bundesliga.com/de/bundesliga/clubs?firsttab=zentren
+2. Bundesliga: https://en.wikipedia.org/wiki/2026%E2%80%9327_2._Bundesliga
+3. Liga: https://www.3liga.de/teams/
+Regionalliga: https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27 and https://schwabenhopper.beepworld.de/deutsche-profiligen.htm
+Champions League: https://www.footgoal.co/blog-posts/champions-league-clubs-by-country-city-stadium-2026-27 and https://www.youtube.com/watch?v=qiMAcaqUY60 (StadiumDB)
+Hoffenheim renamed SNP Arena 1 July 2026: https://www.snpgroup.com/de/uber-snp/news/tsg-hoffenheim-spielt-ab-der-saison-202627-in-der-snp-arena
+UEFA alternative venues: https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-25-Stadium-announcements-and-kick-off-times-Online
+
+Bundled private match media: user-provided Medien.zip, numerically indexed by FM club and stadium IDs; stadium names resolved from provided schedule, venue photographs and existing real-world stadium directory. Six supplemental official club crest images (Bayern, Dortmund, Hoffenheim, Elversberg, Mainz: Wikimedia Commons; Leipzig: DFB Datencenter). Großaspach FM27 save ID 8700473 confirmed by user export.
