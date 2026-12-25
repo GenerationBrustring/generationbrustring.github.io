@@ -1,0 +1,562 @@
+{
+  "season": "2027/28",
+  "partialData": true,
+  "competitions": {
+    "bundesliga": {
+      "matches": [
+        {
+          "date": "2027-08-21",
+          "home": "VfB Stuttgart",
+          "away": "TSG 1899 Hoffenheim",
+          "homeGoals": 3,
+          "awayGoals": 0,
+          "stadiumName": "MHP Arena",
+          "note": "53′ Jeremy Arévalo, 63′ Jeremy Arévalo, 77′ Nicolò Tresoldi",
+          "homeUid": "960",
+          "awayUid": "879225",
+          "stats": {
+            "possession": [
+              64,
+              36
+            ],
+            "shots": [
+              18,
+              15
+            ],
+            "onTarget": [
+              10,
+              10
+            ],
+            "xg": [
+              2.2,
+              1.53
+            ],
+            "bigChances": [
+              4,
+              1
+            ],
+            "corners": [
+              12,
+              12
+            ],
+            "passAccuracy": [
+              92,
+              88
+            ],
+            "ppda": [
+              14.43,
+              25.55
+            ],
+            "crossAccuracy": [
+              15,
+              6
+            ]
+          }
+        },
+        {
+          "date": "2027-08-28",
+          "home": "VfB Stuttgart",
+          "away": "1.FSV Mainz 05",
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "stadiumName": "MHP Arena",
+          "note": "28′ Bilal El Khannouss (weitere Torereignisse nicht im vorliegenden Ausschnitt)",
+          "homeUid": "960",
+          "awayUid": "917",
+          "stats": {
+            "possession": [
+              67,
+              33
+            ],
+            "shots": [
+              19,
+              14
+            ],
+            "onTarget": [
+              11,
+              8
+            ],
+            "xg": [
+              2.01,
+              1.58
+            ],
+            "bigChances": [
+              1,
+              2
+            ],
+            "corners": [
+              13,
+              9
+            ],
+            "passAccuracy": [
+              89,
+              76
+            ],
+            "ppda": [
+              9.84,
+              19.21
+            ],
+            "crossAccuracy": [
+              18,
+              32
+            ]
+          }
+        },
+        {
+          "date": "2027-09-04",
+          "home": "FC Bayern München",
+          "away": "VfB Stuttgart",
+          "homeGoals": 0,
+          "awayGoals": 0,
+          "stadiumName": "Allianz Arena",
+          "note": "",
+          "homeUid": "914",
+          "awayUid": "960",
+          "stats": {
+            "possession": [
+              53,
+              47
+            ],
+            "shots": [
+              13,
+              7
+            ],
+            "onTarget": [
+              6,
+              4
+            ],
+            "xg": [
+              0.83,
+              0.68
+            ],
+            "bigChances": [
+              1,
+              2
+            ],
+            "corners": [
+              9,
+              9
+            ],
+            "passAccuracy": [
+              88,
+              85
+            ],
+            "ppda": [
+              15.48,
+              15.12
+            ],
+            "crossAccuracy": [
+              7,
+              6
+            ]
+          }
+        },
+        {
+          "date": "2027-09-18",
+          "home": "Hertha BSC",
+          "away": "VfB Stuttgart",
+          "homeGoals": 1,
+          "awayGoals": 3,
+          "stadiumName": "Olympiastadion",
+          "note": "8′ Yanik Spalt, 23′ Jeremy Arévalo, 56′ Yoon Sungjun, 69′ Grischa Prömel",
+          "awayUid": "960",
+          "stats": {
+            "possession": [
+              54,
+              46
+            ],
+            "shots": [
+              6,
+              12
+            ],
+            "onTarget": [
+              3,
+              8
+            ],
+            "xg": [
+              0.73,
+              1.79
+            ],
+            "bigChances": [
+              1,
+              2
+            ],
+            "corners": [
+              7,
+              5
+            ],
+            "passAccuracy": [
+              89,
+              86
+            ],
+            "ppda": [
+              11.71,
+              18.6
+            ],
+            "crossAccuracy": [
+              16,
+              21
+            ]
+          }
+        },
+        {
+          "date": "2027-10-09",
+          "home": "VfL Wolfsburg",
+          "away": "VfB Stuttgart",
+          "homeGoals": 0,
+          "awayGoals": 1,
+          "stadiumName": "Volkswagen Arena",
+          "note": "29′ Nicolò Tresoldi",
+          "awayUid": "960",
+          "stats": {
+            "possession": [
+              54,
+              46
+            ],
+            "shots": [
+              15,
+              10
+            ],
+            "onTarget": [
+              9,
+              6
+            ],
+            "xg": [
+              1.1,
+              1.83
+            ],
+            "bigChances": [
+              0,
+              1
+            ],
+            "corners": [
+              14,
+              6
+            ],
+            "passAccuracy": [
+              90,
+              85
+            ],
+            "ppda": [
+              11.91,
+              11.11
+            ],
+            "crossAccuracy": [
+              6,
+              5
+            ]
+          }
+        },
+        {
+          "date": "2027-10-16",
+          "home": "VfB Stuttgart",
+          "away": "Borussia Mönchengladbach",
+          "homeGoals": 4,
+          "awayGoals": 2,
+          "stadiumName": "MHP Arena",
+          "note": "2′ Nicolò Tresoldi, 71′ Bilal El Khannouss, 77′ Finn Jeltsch, 79′ Rot Ramon Hendriks, 81′ E. Leopold, 83′ N. Horvat, 90+6′ Jeff Chabot",
+          "homeUid": "960",
+          "awayUid": "908",
+          "stats": {
+            "possession": [
+              52,
+              48
+            ],
+            "shots": [
+              18,
+              11
+            ],
+            "onTarget": [
+              10,
+              5
+            ],
+            "xg": [
+              3.05,
+              0.72
+            ],
+            "bigChances": [
+              4,
+              0
+            ],
+            "corners": [
+              8,
+              6
+            ],
+            "passAccuracy": [
+              88,
+              87
+            ],
+            "ppda": [
+              15.08,
+              21.1
+            ],
+            "crossAccuracy": [
+              46,
+              11
+            ]
+          }
+        },
+        {
+          "date": "2027-10-30",
+          "home": "1. FC Köln",
+          "away": "VfB Stuttgart",
+          "homeGoals": 0,
+          "awayGoals": 2,
+          "stadiumName": "RheinEnergieStadion",
+          "note": "5′ Josha Vagnoman, 31′ Maximilian Mittelstädt",
+          "homeUid": "916",
+          "awayUid": "960",
+          "stats": {
+            "possession": [
+              29,
+              71
+            ],
+            "shots": [
+              5,
+              19
+            ],
+            "onTarget": [
+              1,
+              7
+            ],
+            "xg": [
+              0.49,
+              2.8
+            ],
+            "bigChances": [
+              0,
+              4
+            ],
+            "corners": [
+              4,
+              14
+            ],
+            "passAccuracy": [
+              80,
+              91
+            ],
+            "ppda": [
+              27.55,
+              10.88
+            ],
+            "crossAccuracy": [
+              3,
+              6
+            ]
+          }
+        }
+      ],
+      "table": [
+        {
+          "rank": 1,
+          "club": "FC Bayern München",
+          "played": null,
+          "points": 24,
+          "clubUid": "914"
+        },
+        {
+          "rank": 2,
+          "club": "VfB Stuttgart",
+          "played": null,
+          "points": 23,
+          "clubUid": "960"
+        },
+        {
+          "rank": 3,
+          "club": "FC Augsburg",
+          "played": null,
+          "points": 17,
+          "clubUid": "2238"
+        },
+        {
+          "rank": 4,
+          "club": "Borussia Dortmund",
+          "played": null,
+          "points": 16,
+          "clubUid": "906"
+        }
+      ]
+    },
+    "dfbpokal": {
+      "matches": [
+        {
+          "date": "2027-08-15",
+          "home": "FC Ingolstadt 04",
+          "away": "VfB Stuttgart",
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "stadiumName": "Audi Sportpark",
+          "note": "2′ Jeremy Arévalo, 15′ B. Kanurić, 70′ Bilal El Khannouss",
+          "awayUid": "960",
+          "round": "1. Runde",
+          "stats": {
+            "possession": [
+              48,
+              52
+            ],
+            "shots": [
+              11,
+              9
+            ],
+            "onTarget": [
+              6,
+              4
+            ],
+            "xg": [
+              1.94,
+              1.4
+            ],
+            "bigChances": [
+              3,
+              1
+            ],
+            "corners": [
+              6,
+              4
+            ],
+            "passAccuracy": [
+              89,
+              87
+            ],
+            "ppda": [
+              16.07,
+              12.38
+            ],
+            "crossAccuracy": [
+              10,
+              11
+            ]
+          }
+        }
+      ]
+    },
+    "championsleague": {
+      "matches": [
+        {
+          "date": "2027-10-13",
+          "home": "KAA Gent",
+          "away": "VfB Stuttgart",
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "stadiumName": "KAA Gent Stadium",
+          "note": "20′ A. Omgba, 36′ Ermedin Demirović, 81′ Ermedin Demirović",
+          "awayUid": "960",
+          "stats": {
+            "possession": [
+              32,
+              68
+            ],
+            "shots": [
+              16,
+              19
+            ],
+            "onTarget": [
+              7,
+              9
+            ],
+            "xg": [
+              0.7,
+              2.46
+            ],
+            "bigChances": [
+              0,
+              3
+            ],
+            "corners": [
+              10,
+              10
+            ],
+            "passAccuracy": [
+              80,
+              90
+            ],
+            "ppda": [
+              33.62,
+              9.7
+            ],
+            "crossAccuracy": [
+              24,
+              23
+            ]
+          }
+        },
+        {
+          "date": "2027-10-20",
+          "home": "Celtic FC",
+          "away": "VfB Stuttgart",
+          "homeGoals": 0,
+          "awayGoals": 3,
+          "stadiumName": "Celtic Park",
+          "note": "9′ Ermedin Demirović, 30′ Ermedin Demirović, 66′ Nicolò Tresoldi",
+          "awayUid": "960",
+          "stats": {
+            "possession": [
+              35,
+              65
+            ],
+            "shots": [
+              13,
+              14
+            ],
+            "onTarget": [
+              7,
+              7
+            ],
+            "xg": [
+              1.13,
+              1.16
+            ],
+            "bigChances": [
+              1,
+              0
+            ],
+            "corners": [
+              8,
+              5
+            ],
+            "passAccuracy": [
+              85,
+              90
+            ],
+            "ppda": [
+              20.37,
+              13.57
+            ],
+            "crossAccuracy": [
+              16,
+              6
+            ]
+          }
+        }
+      ],
+      "table": [
+        {
+          "rank": 2,
+          "club": "Juventus",
+          "played": null,
+          "points": 9
+        },
+        {
+          "rank": 3,
+          "club": "VfB Stuttgart",
+          "played": null,
+          "points": 7,
+          "clubUid": "960"
+        },
+        {
+          "rank": 4,
+          "club": "Athletic Club",
+          "played": null,
+          "points": 7
+        },
+        {
+          "rank": 5,
+          "club": "FC Bayern München",
+          "played": null,
+          "points": 7,
+          "clubUid": "914"
+        }
+      ]
+    }
+  }
+}

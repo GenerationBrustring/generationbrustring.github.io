@@ -62,6 +62,11 @@ const startup=(async()=>{
    if(patch.table||patch.seasonStats)await root.GB_applyAutoHome(patch,day);
   }}catch(e){console.warn("Startstand:",e);say("Startstand: "+e.message)}
  }
+ // Published screenshot supplement: never replace an already-current local FM export.
+ try{const current=root.GB_currentHome?.();if(current&&(current.season<"2027/28"||(current.partialData&&root.GB_homeDate()<"2027-10-30"))){
+ const response=await fetch("season-2027-28-2027-10-30.json",{cache:"no-cache"});if(!response.ok)throw Error("Saisonausschnitt nicht erreichbar");
+ const verified=await response.json();if(verified.season==="2027/28"&&verified.partialData===true)await root.GB_applyAutoHome(verified,"2027-10-30");
+ }}catch(e){console.warn("Saisonausschnitt:",e);}
  refresh();
 })();
 async function sync(interactive=false){

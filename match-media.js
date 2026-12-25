@@ -10,6 +10,10 @@ const stadiumPhotosById={"1291":"Medien/Stadien/1291.jpg","8700469":"Medien/Stad
 const clubNamesById={"8700473":"SG Sonnenhof Großaspach","960":"VfB Stuttgart","914":"FC Bayern München","916":"1. FC Köln","879225":"TSG 1899 Hoffenheim","906":"Borussia Dortmund","121198":"SC Paderborn 07","947":"Hamburger SV","908":"Borussia Mönchengladbach","901":"Bayer 04 Leverkusen","948":"SV Werder Bremen","920":"FC Schalke 04","912":"Eintracht Frankfurt","121199":"SV 07 Elversberg","121182":"1. FC Union Berlin","944":"SC Freiburg","2238":"FC Augsburg","91013387":"RasenBallsport Leipzig","917":"1.FSV Mainz 05"};
 for(const [id,name] of Object.entries(clubNamesById))logos[clean(name)]=clubLogosById[id];
 Object.assign(logos,{bayernmunchen:clubLogosById["914"],bayern:clubLogosById["914"],bayernmunich:clubLogosById["914"],rbleipzig:clubLogosById["91013387"],tsghoffenheim:clubLogosById["879225"],hoffenheim:clubLogosById["879225"],bvb:clubLogosById["906"],svelversberg:clubLogosById["121199"]});
+// Supplemental crests: JoseArroyave/football-logos, verified club filenames.
+for(const [name,file] of Object.entries({"Hertha BSC": "hertha", "Hertha": "hertha", "FC Ingolstadt 04": "ingolstadt", "Ingolstadt 04": "ingolstadt", "VfL Wolfsburg": "wolfsburg", "Wolfsburg": "wolfsburg", "KAA Gent": "gent", "Gent": "gent", "Celtic FC": "celtic", "Celtic": "celtic", "SpVgg Greuther Fürth": "fuerth", "1. FC Heidenheim": "heidenheim", "1. FC Heidenheim 1846": "heidenheim", "Sportklub Puntigamer Sturm Graz": "sturm", "Sturm Graz": "sturm", "Paris Saint-Germain FC": "psg", "Paris Saint-Germain": "psg", "Como 1907": "como", "FC Barcelona": "barcelona", "Villarreal CF": "villarreal", "Manchester United": "manutd", "Sporting CP": "sporting", "Feyenoord Rotterdam": "feyenoord", "SK Slavia Prag": "slavia", "Juventus": "juventus", "Athletic Club": "athletic", "Athletic Bilbao": "athletic"}))logos[clean(name)]="Medien/Wappen/extra/"+file+".svg";
+Object.assign(clubLogosById,{"2252":"Medien/Wappen/extra/fuerth.svg","880294":"Medien/Wappen/extra/heidenheim.svg","156":"Medien/Wappen/extra/sturm.svg","868":"Medien/Wappen/extra/psg.svg","1123":"Medien/Wappen/extra/como.svg","1708":"Medien/Wappen/extra/barcelona.svg","1777":"Medien/Wappen/extra/villarreal.svg","680":"Medien/Wappen/extra/manutd.svg","1489":"Medien/Wappen/extra/sporting.svg","1013":"Medien/Wappen/extra/feyenoord.svg","474":"Medien/Wappen/extra/slavia.svg"});
+Object.assign(logos,{gladbach:clubLogosById["908"],mainz05:clubLogosById["917"],fckoln:clubLogosById["916"],stuttgart:clubLogosById["960"]});
 const stadiums={mhparena:"stadion.jpg",mhparenastuttgart:"stadion.jpg",stadioolimpicograndetorino:"torino-stadium.jpg",olimpicograndetorino:"torino-stadium.jpg"};
 root.GB_dateDisplay=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d.split("-").reverse().join("."):String(d||"");
 root.GB_mediaFolder=f=>{if(f===folder)return;folder=f;for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();pending.clear();cropped.clear();};
@@ -103,7 +107,7 @@ function insert(container,kind,id,name,css){
   img.src=src;container.replaceChildren(img);
  });
 }
-root.GB_crest=(container,id,name)=>insert(container,"Wappen",id,name,"gb-crest");
+root.GB_crest=(container,id,name)=>{if(!container.textContent)container.textContent=String(name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();insert(container,"Wappen",id,name,"gb-crest");};
 root.GB_stadium=(container,id,name)=>insert(container,"Stadien",id,name,"gb-stadium-image");
 const knownStadiumNames={"8700469":"WIRmachenDRUCK Arena","8700726":"Allianz Arena","1347":"MHP Arena","35015249":"SNP Arena","35014241":"Home Deluxe Arena","1315":"Volksparkstadion","1291":"BayArena","1311":"VELTINS-Arena","6000017":"URSAPHARM-Arena an der Kaiserlinde","91183670":"Europa-Park Stadion","8701013":"Red Bull Arena","1286":"RheinEnergieSTADION","1293":"Signal Iduna Park","8701015":"ista-Borussia-Park","1339":"Weserstadion","1299":"Deutsche Bank Park","6000018":"Stadion An der Alten Försterei","91000175":"WWK Arena","29074561":"MEWA Arena","43005752":"Stadio Olimpico Grande Torino"};
 for(const [id,name] of Object.entries(knownStadiumNames))stadiums[clean(name)]=stadiumPhotosById[id];
@@ -181,3 +185,4 @@ root.GB_matchMedia=m=>{
  if(edit){edit.hidden=!!m.stadiumName;edit.textContent=resolved?"Stadionname bearbeiten":"Stadionname ergänzen";edit.onclick=()=>{input.value=resolved;dialog.showModal()};save.onclick=()=>{const v=input.value.trim();if(!v)return;let names={};try{names=JSON.parse(localStorage.getItem("gb-stadium-names")||"{}");names[stadiumKey(m)]=v;localStorage.setItem("gb-stadium-names",JSON.stringify(names))}catch{return;}dialog.close();root.GB_matchMedia(m);if(root.GB_refreshMatchMedia)root.GB_refreshMatchMedia();};}
 };
 })(typeof window==="undefined"?globalThis:window);
+

@@ -6,7 +6,7 @@ const fromDay=d=>{const [y,m]=String(d||"").split("-").map(Number);if(!y||m<1||m
 const dayOk=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d);
 const blank=s=>({season:s,nextMatch:null,form:[],table:[],competitions:{}});
 function snapshot(d,day){
- const v=blank(d.season);for(const k of ["nextMatch","form","table","competitions","seasonStats"])if(d[k]!==undefined)v[k]=copy(d[k]);
+ const v=blank(d.season);for(const k of ["nextMatch","form","table","competitions","seasonStats","partialData"])if(d[k]!==undefined)v[k]=copy(d[k]);
  v.seasonDay=d.seasonDay||day||null;
  // Legacy home data may not have per-competition dates yet.
  for(const c of Object.values(v.competitions||{}))for(const k of ["table","matches"])if(Array.isArray(c[k])&&!c[k+"Date"]&&v.seasonDay)c[k+"Date"]=v.seasonDay;
@@ -18,6 +18,8 @@ function updateSeason(base,patch,day,allowHome=true){
  const next=snapshot(base,base.seasonDay);
  const newer=!next.seasonDay||day>=next.seasonDay;
  if(allowHome&&newer)for(const k of ["nextMatch","form","seasonStats"])if(Object.hasOwn(patch,k))next[k]=copy(patch[k]);
+ if(newer&&Object.hasOwn(patch,"partialData"))next.partialData=patch.partialData;
+ if(newer&&!patch.partialData&&(patch.table?.length===18||patch.competitions?.bundesliga?.table?.length===18)&&patch.seasonStats)delete next.partialData;
  const merged={...(patch.competitions||{})};
  if(patch.table?.length)merged.bundesliga={...(merged.bundesliga||{}),table:patch.table};
  // Empty exports are not evidence that previously recorded fixtures or tables vanished.
@@ -74,3 +76,4 @@ const list=d=>[...new Set([d.season,...Object.keys(archiveOf(d))])].sort().rever
 const get=(d,s)=>s===d.season?d:archiveOf(d)[s]||null;
 root.GB_seasons={validSeason,fromDay,snapshot,apply,mergeBackups,list,get};
 })(typeof window==="undefined"?globalThis:window);
+

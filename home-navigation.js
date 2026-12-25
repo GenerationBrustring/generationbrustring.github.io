@@ -93,7 +93,7 @@ style.textContent=".gb-season-wrap{display:grid;gap:12px;margin-top:12px}.gb-sea
 document.head.append(style);
 function currentData(){if(root.GB_PUBLIC_DATA)return root.GB_PUBLIC_DATA;if(root.GB_currentHome)return root.GB_currentHome();try{return JSON.parse(localStorage.getItem("generation-brustring-data")||"null")}catch{return null}}
 const node=(tag,text,cls)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;if(cls)a.className=cls;return a};
-const label=(k,r,season)=>({overall:tr("Gesamt (Verein)","Overall (club)"),league:r.firstTeam&&season==="2026/27"?"Bundesliga":tr("Liga","League"),cup:tr("Nationaler Pokal","Domestic cup"),continental:r.firstTeam&&season==="2026/27"?"Champions League":tr("Europapokal","Continental"),non_competitive:tr("Testspiele","Friendlies")})[k];
+const label=(k,r,season)=>({overall:tr("Gesamt (Verein)","Overall (club)"),league:r.firstTeam?"Bundesliga":tr("Liga","League"),cup:tr("Nationaler Pokal","Domestic cup"),continental:r.firstTeam?"Champions League":tr("Europapokal","Continental"),non_competitive:tr("Testspiele","Friendlies")})[k];
 const fmt=(v,k)=>v==null?"—":new Intl.NumberFormat(document.documentElement.lang==="en"?"en-GB":"de-DE",{minimumFractionDigits:k==="average_rating"?2:0,maximumFractionDigits:k==="average_rating"?2:1}).format(v)+(k?.endsWith("_percent")?" %":"");
 const c=(key,de,en)=>[key,tr(de,en)];
 function table(rows,columns,season,extra=false){
@@ -308,3 +308,4 @@ root.GB_refreshMatchMedia?.();
   const bar=document.createElement("div");bar.className="gb-story-stat-bar";bar.setAttribute("aria-hidden","true");const a=document.createElement("span"),b=document.createElement("span");a.style.flexGrow=String(values[0]);b.style.flexGrow=String(values[1]);bar.append(a,b);row.append(bar);
  }
 })();
+
