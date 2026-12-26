@@ -104,6 +104,30 @@ function insert(container,kind,id,name,css){
  });
 }
 root.GB_crest=(container,id,name)=>insert(container,"Wappen",id,name,"gb-crest");
+// A standings table is a single visual unit: never show a partial set of crests.
+root.GB_tableCrests=async entries=>{
+ if(!entries.length)return false;
+ const load=async entry=>{
+  try{
+   const src=await imageUrl("Wappen",entry.id,entry.name)||root.GB_builtinMedia?.("Wappen",entry.id,entry.name);
+   if(!src)return null;
+   const normalized=await normalizedLogo(src);
+   return await new Promise(resolve=>{
+    const img=document.createElement("img");img.className="gb-crest";img.alt="";img.decoding="async";
+    img.onload=()=>resolve(img.naturalWidth?img:null);
+    img.onerror=()=>resolve(null);img.src=normalized;
+   });
+  }catch{return null;}
+ };
+ const images=await Promise.all(entries.map(load));
+ if(images.some(img=>!img)||entries.some(e=>!e.cell.isConnected))return false;
+ entries.forEach((e,i)=>{
+  const badge=document.createElement("span");badge.className="gb-small-crest";
+  badge.append(images[i]);e.cell.prepend(badge);
+ });
+ return true;
+};
+
 root.GB_stadium=(container,id,name)=>insert(container,"Stadien",id,name,"gb-stadium-image");
 const knownStadiumNames={"8700469":"WIRmachenDRUCK Arena","8700726":"Allianz Arena","1347":"MHP Arena","35015249":"SNP Arena","35014241":"Home Deluxe Arena","1315":"Volksparkstadion","1291":"BayArena","1311":"VELTINS-Arena","6000017":"URSAPHARM-Arena an der Kaiserlinde","91183670":"Europa-Park Stadion","8701013":"Red Bull Arena","1286":"RheinEnergieSTADION","1293":"Signal Iduna Park","8701015":"ista-Borussia-Park","1339":"Weserstadion","1299":"Deutsche Bank Park","6000018":"Stadion An der Alten Försterei","91000175":"WWK Arena","29074561":"MEWA Arena","43005752":"Stadio Olimpico Grande Torino"};
 for(const [id,name] of Object.entries(knownStadiumNames))stadiums[clean(name)]=stadiumPhotosById[id];
