@@ -5,6 +5,7 @@
   function makeTracker(roster,storage,durable){
     const baseline=Object.fromEntries(roster.players.map(p=>[String(p.uid),Object.fromEntries(fields.map(f=>[f,{...p[f]}]))]));
     const playerDates=Object.fromEntries(roster.players.map(p=>[String(p.uid),p.baselineDate||BASE_DATE]));
+    const allowed=Object.fromEntries(fields.map(f=>[f,new Set(roster.players.flatMap(p=>Object.keys(p[f]||{})))]));
     let snapshots={},lastPersisted=false;
     const validDate=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&d>BASE_DATE;
     const validValue=v=>Number.isInteger(v)&&v>=1&&v<=20;
@@ -15,7 +16,7 @@
         const original=baseline[id][field], incoming=p[field];
         if((!incoming||typeof incoming!=="object")&&!partial)throw Error("invalid");
         out[field]={};
-        for(const key of Object.keys(original)){
+        for(const key of new Set([...Object.keys(original),...Object.keys(incoming||{}).filter(k=>allowed[field].has(k))])){
           if(partial&&!Object.hasOwn(incoming||{},key))continue;
           if(!validValue(incoming[key]))throw Error("invalid");
           out[field][key]=incoming[key];
@@ -92,7 +93,7 @@
     function changes(a,b){
       const out=[];
       for(const field of fields)for(const [key,old] of Object.entries(a[field])){
-        const value=b[field][key];if(value!==old)out.push({field,key,old,value,delta:value-old});
+        const value=b[field][key];if(Number.isInteger(value)&&Number.isInteger(old)&&value!==old)out.push({field,key,old,value,delta:value-old});
       }
       return out;
     }

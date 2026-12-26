@@ -7,15 +7,15 @@ const int=v=>Number.isInteger(v)&&v>=1&&v<=20;
 const fields=["attributes","personality","positionRatings"];
 function prepare(d,roster){
  if(d?.project!=="generation-brustring"||d.schema!==1||!["vfbstuttgart","vfbstuttgart1893","stuttgart"].includes(norm(d.club))||!dateOk(d.gameDate)||!Array.isArray(d.players))throw Error("Keine gültige VfB-AutoSync-Datei.");
- const refs=new Map(roster.map(p=>[String(p.uid),p])), ids=new Set(),players=[];
- for(const p of d.players){const uid=String(p?.uid),ref=refs.get(uid);if(!ref)continue;if(ids.has(uid))throw Error("Doppelte Spieler-ID.");ids.add(uid);const item={uid};for(const f of fields){item[f]={};for(const key of Object.keys(ref[f]||{})){const v=p?.[f]?.[key];if(int(v))item[f][key]=v;}}if(fields.some(f=>Object.keys(item[f]).length))players.push(item);}
+ const refs=new Map(roster.map(p=>[String(p.uid),p])), ids=new Set(),players=[],allowed=Object.fromEntries(fields.map(f=>[f,new Set(roster.flatMap(p=>Object.keys(p[f]||{})))]));
+ for(const p of d.players){const uid=String(p?.uid),ref=refs.get(uid);if(!ref)continue;if(ids.has(uid))throw Error("Doppelte Spieler-ID.");ids.add(uid);const item={uid};for(const f of fields){item[f]={};for(const key of allowed[f]){const v=p?.[f]?.[key];if(int(v))item[f][key]=v;}}if(fields.some(f=>Object.keys(item[f]).length))players.push(item);}
  if(!players.length)throw Error("Keine passenden Spielerattribute gefunden.");
  const patch={}; if(/^\d{4}\/\d{2}$/.test(d.season||""))patch.season=d.season;
  if(Object.hasOwn(d,"nextMatch")&&(d.nextMatch===null||dateOk(d.nextMatch.date)&&["opponent","venue","competition"].every(k=>typeof d.nextMatch[k]==="string"&&d.nextMatch[k].trim())))patch.nextMatch=d.nextMatch;
  if(Array.isArray(d.form)&&d.form.every(v=>["W","D","L"].includes(v)))patch.form=d.form.slice(-5);
  if(Array.isArray(d.table)&&d.table.length&&d.table.every(r=>typeof r.club==="string"&&Number.isInteger(r.rank)&&r.rank>0&&Number.isInteger(r.played)&&r.played>=0&&Number.isInteger(r.points))&&new Set(d.table.map(r=>r.rank)).size===d.table.length)patch.table=d.table;
  if(d.competitions&&root.GB_cleanCompetitions){const c=root.GB_cleanCompetitions(d.competitions);if(Object.keys(c).length)patch.competitions=c;}
- if(d.seasonStats&&root.GB_cleanSeasonStats){const stats=root.GB_cleanSeasonStats(d.seasonStats,d.gameDate,d.season,new Set(refs.keys()));if(stats)patch.seasonStats=stats;}
+ if(d.seasonStats&&root.GB_cleanSeasonStats){const stats=root.GB_cleanSeasonStats(d.seasonStats,d.gameDate,d.season,new Set(refs.keys()));if(stats&&Object.keys(stats.players).length)patch.seasonStats=stats;}
  return {gameDate:d.gameDate,partial:true,players,patch,unknown:d.players.length-ids.size};
 }
 root.GB_prepareAutoSync=prepare;
@@ -62,11 +62,27 @@ const startup=(async()=>{
    if(patch.table||patch.seasonStats)await root.GB_applyAutoHome(patch,day);
   }}catch(e){console.warn("Startstand:",e);say("Startstand: "+e.message)}
  }
- // Published screenshot supplement: never replace an already-current local FM export.
- try{const current=root.GB_currentHome?.();if(current&&(current.season<"2027/28"||(current.partialData&&root.GB_homeDate()<"2027-10-30"))){
- const response=await fetch("season-2027-28-2027-10-30.json",{cache:"no-cache"});if(!response.ok)throw Error("Saisonausschnitt nicht erreichbar");
- const verified=await response.json();if(verified.season==="2027/28"&&verified.partialData===true)await root.GB_applyAutoHome(verified,"2027-10-30");
- }}catch(e){console.warn("Saisonausschnitt:",e);}
+ // Import newly recognised players and current season data from the supplied January export.
+ if(root.GB_rosterSeedDate){
+  const key="roster-january-2028-seed-v1";
+  try{
+   if(!await root.GB_syncStorage.get(key)){
+    const response=await fetch("autosync-initial-2028-01-26.json",{cache:"no-cache"});if(!response.ok)throw Error("Januar-Spielstand fehlt");
+    await apply(await response.json(),{history:true});
+    const snapshot=await fetch("roster-snapshot-2028-01-29.json",{cache:"no-cache"});if(!snapshot.ok)throw Error("Kaderstand fehlt");
+    const result=await root.GB_autoRoster.importData(await snapshot.json());if(!result.persisted)throw Error("Kaderstand konnte nicht gespeichert werden");
+    await root.GB_syncStorage.set(key,true);
+   }
+  }catch(e){console.warn("Januar-Kaderstand:",e);say(e.message);}
+ }
+ // Verified May fixtures: only backfill the final 2027/28 snapshot, never roll back newer game data.
+ try{
+  const day="2028-05-14",existing=root.GB_seasons.get(root.GB_currentHome(),"2027/28");
+  if(!existing||!existing.seasonDay||existing.seasonDay<=day){
+   const response=await fetch("season-2728/final.json",{cache:"no-cache"});
+   if(response.ok)await root.GB_applyAutoHome(await response.json(),day);
+  }
+ }catch(e){console.warn("Saisonabschluss:",e)}
  refresh();
 })();
 async function sync(interactive=false){

@@ -4,3 +4,150 @@ Object.assign(window.GB_PORTRAITS, {"2002117475": {"file": "youth-portraits/2002
 Object.assign(window.GB_PORTRAITS, {"33082938":{"file":"portraits/33082938.webp","name":"Adam Markhiev","ingame":true},"2000184216":{"file":"portraits/2000184216.webp","name":"Nicolò Tresoldi","ingame":true},"2000135788":{"file":"portraits/2000135788.webp","name":"Newertton","ingame":true},"2000180864":{"file":"portraits/2000180864.webp","name":"Lukas Reich","ingame":true}});
 
 Object.assign(window.GB_PORTRAITS, {"33082938":{"file":"portraits/33082938-2027.webp","name":"Adam Markhiev","generated":true,"credit":"Generation Brustring"},"2000058198":{"file":"portraits/2000058198-2027.webp","name":"Marc Casadó","generated":true,"credit":"Generation Brustring"},"2000135788":{"file":"portraits/2000135788-2027.webp","name":"Newertton","generated":true,"credit":"Generation Brustring"},"2000180864":{"file":"portraits/2000180864-2027.webp","name":"Lukas Reich","generated":true,"credit":"Generation Brustring"},"2000184216":{"file":"portraits/2000184216-2027.webp","name":"Nicolò Tresoldi","generated":true,"credit":"Generation Brustring"},"2000197269":{"file":"portraits/2000197269-2027.webp","name":"Daniel Gleiber","generated":true,"credit":"Generation Brustring"}});
+
+
+Object.assign(window.GB_PORTRAITS, {"2000332522":{"file":"portraits/2000332522-hd.jpg","name":"Florian Hellstern","generated":true,"credit":"Generation Brustring"},"91179656":{"file":"portraits/91179656-hd.jpg","name":"Yannik Keitel","generated":true,"credit":"Generation Brustring"},"2001040995":{"file":"portraits/2001040995-hd.jpg","name":"Laurin Ulrich","generated":true,"credit":"Generation Brustring"},"2000123587":{"file":"portraits/2000123587-hd.jpg","name":"Jeremy Arévalo","generated":true,"credit":"Generation Brustring"}});
+
+// The current 2027/28 squad kit, separate from historical intake and source photographs.
+window.GB_HOME_2728_PORTRAITS = {
+  "33082938": {
+    "file": "portraits/home-2728/33082938.jpg",
+    "name": "Adam Markhiev",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "48043086": {
+    "file": "portraits/home-2728/48043086.jpg",
+    "name": "Dan-Axel Zagadou",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "91179656": {
+    "file": "portraits/home-2728/91179656.jpg",
+    "name": "Yannik Keitel",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000058198": {
+    "file": "portraits/home-2728/2000058198.jpg",
+    "name": "Marc Casadó",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000123587": {
+    "file": "portraits/home-2728/2000123587.jpg",
+    "name": "Jeremy Arévalo",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000184216": {
+    "file": "portraits/home-2728/2000184216.jpg",
+    "name": "Nicolò Tresoldi",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000197269": {
+    "file": "portraits/home-2728/2000197269.jpg",
+    "name": "Daniel Gleiber",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000251660": {
+    "file": "portraits/home-2728/2000251660.jpg",
+    "name": "Yanik Spalt",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000554497": {
+    "file": "portraits/home-2728/2000554497.jpg",
+    "name": "Ertuğrul Yiğit",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000594952": {
+    "file": "portraits/home-2728/2000594952.jpg",
+    "name": "Brayann Kenmoe",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000594975": {
+    "file": "portraits/home-2728/2000594975.jpg",
+    "name": "David Sopein",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2001040995": {
+    "file": "portraits/home-2728/2001040995.jpg",
+    "name": "Laurin Ulrich",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2002117469": {
+    "file": "portraits/home-2728/2002117469.jpg",
+    "name": "Mahmut Saltık",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "provisional": true
+  },
+  "2002117470": {
+    "file": "portraits/home-2728/2002117470.jpg",
+    "name": "Zeki Saral",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2002117471": {
+    "file": "portraits/home-2728/2002117471.jpg",
+    "name": "Marek Kwiecień",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "provisional": true
+  },
+  "2002117472": {
+    "file": "portraits/home-2728/2002117472.jpg",
+    "name": "Silviu Neamţu",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "provisional": true
+  },
+  "2002117475": {
+    "file": "portraits/home-2728/2002117475.jpg",
+    "name": "Roland Landl",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2002117476": {
+    "file": "portraits/home-2728/2002117476.jpg",
+    "name": "Christian Bode",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "provisional": true
+  },
+  "2002117477": {
+    "file": "portraits/home-2728/2002117477.jpg",
+    "name": "Michael Bartsch",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2002117478": {
+    "file": "portraits/home-2728/2002117478.jpg",
+    "name": "Noah Ahsbahs",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  }
+};

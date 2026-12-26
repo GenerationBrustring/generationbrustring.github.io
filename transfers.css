@@ -1,0 +1,35 @@
+#transfers-page[hidden]{display:none}
+#transfers-page{width:min(1480px,100%);margin:0 auto;padding:32px 28px 48px}
+.gb-transfer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.gb-transfer-header h1{font:40px/1 BarlowItalic,Arial,sans-serif;text-transform:uppercase;margin:0 0 8px;padding-left:14px;border-left:7px solid var(--red)}
+.gb-transfer-caption{margin:0;color:var(--muted);font-size:14px}
+.gb-transfer-controls{display:flex;align-items:center;gap:10px;font-size:14px;color:#555}
+.gb-transfer-controls select{font:inherit;font-weight:600;background:white;color:#151515;padding:10px 12px;border:1px solid #d5d5d7;border-radius:6px}
+.gb-transfer-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.gb-transfer-stat{padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:8px;display:grid;gap:8px}
+.gb-transfer-stat span{font-size:13px;font-weight:600;color:#555}
+.gb-transfer-stat strong{font:32px/1.1 Barlow,Arial,sans-serif}
+.gb-transfer-stat .positive{color:#168046}.gb-transfer-stat .negative{color:#bf1b30}
+.gb-transfer-filters{display:flex;gap:7px;margin:0 0 18px;flex-wrap:wrap}
+.gb-transfer-filters button{background:#fff;border:1px solid #d6d6d8;border-radius:5px;padding:8px 14px;font-size:14px;font-weight:600;color:#444}
+.gb-transfer-filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:white}
+.gb-transfer-panel{background:white;border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 16px}
+.gb-transfer-panel h2{font:26px/1.15 Barlow,Arial,sans-serif;margin:0 0 14px;border-left:5px solid #19814b;padding:4px 11px}
+.gb-transfer-out h2{border-color:var(--red)}
+.gb-transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gb-transfer-card{display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:13px;min-width:0;background:#f8f8f8;border:1px solid #e8e8e8;border-radius:7px;overflow:hidden;padding:9px 13px 9px 9px}
+.gb-transfer-portrait{display:block;width:68px;height:82px;object-fit:cover;object-position:center 25%;border-radius:4px;background:#e8e8e8}
+.gb-transfer-info{min-width:0}
+.gb-transfer-info h3{font:21px/1.15 Barlow,Arial,sans-serif;margin:0 0 6px;overflow-wrap:anywhere}
+.gb-transfer-club{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.25;min-width:0}
+.gb-transfer-direction{color:#737373;flex:none}
+.gb-transfer-logo{width:24px;height:24px;object-fit:contain;flex:none;mix-blend-mode:multiply}
+.gb-transfer-date{font-size:11px;color:#777;margin-top:5px}
+.gb-transfer-cost{display:grid;gap:4px;text-align:right;max-width:125px}
+.gb-transfer-cost strong{font:20px/1.1 Barlow,Arial,sans-serif;white-space:nowrap}
+.gb-transfer-cost small{font-size:11px;line-height:1.3;color:#666}
+.gb-transfer-loan{color:#555;background:#e8e8eb;border-radius:4px;padding:5px 9px;font-size:15px!important}
+.gb-transfer-note,.gb-transfer-credit,.gb-transfer-empty{font-size:12px;color:#686868;line-height:1.5;margin:12px 0}
+.gb-transfer-credit{font-size:11px}
+@media(max-width:850px){#transfers-page{padding:20px 14px 36px}.gb-transfer-grid{grid-template-columns:1fr}.gb-transfer-stat{padding:14px 12px}.gb-transfer-stat strong{font-size:26px}}
+@media(max-width:480px){.gb-transfer-header{align-items:flex-start;flex-direction:column;gap:12px}.gb-transfer-header h1{font-size:33px}.gb-transfer-summary{gap:6px}.gb-transfer-stat{padding:12px 8px}.gb-transfer-stat span{font-size:10px}.gb-transfer-stat strong{font-size:19px}.gb-transfer-panel{padding:10px}.gb-transfer-card{grid-template-columns:46px minmax(0,1fr) auto;gap:8px;padding:7px}.gb-transfer-portrait{width:46px;height:61px}.gb-transfer-info h3{font-size:17px}.gb-transfer-logo{width:19px;height:19px}.gb-transfer-club{font-size:10px}.gb-transfer-cost strong{font-size:16px}.gb-transfer-cost small{font-size:10px}.gb-transfer-cost{max-width:90px}}
