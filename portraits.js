@@ -151,3 +151,34 @@ window.GB_HOME_2728_PORTRAITS = {
     "kitEdited": true
   }
 };
+
+Object.assign(window.GB_PORTRAITS, {
+  "2002156643": {
+    "file": "portraits/home-2728/2002156643.jpg",
+    "name": "Mario Vianello",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2002156644": {
+    "file": "portraits/home-2728/2002156644.jpg",
+    "name": "Tim Junker",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2002156647": {
+    "file": "portraits/home-2728/2002156647.jpg",
+    "name": "Jan Rinner",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2002156651": {
+    "file": "portraits/home-2728/2002156651.jpg",
+    "name": "Luca Kessler",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  }
+});
