@@ -27,10 +27,11 @@ const flagPortraitPath=(p,photo)=>flagForPortrait(p,photo)?"intake-portraits/"+p
 const statuses={open:["Offen","Undecided"],watch:["Beobachten","Monitor"],signed:["Verpflichtet","Signed"],declined:["Nicht verpflichtet","Declined"]};
 const id=()=>root.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const blank=s=>({season:s,date:"",preview:"",report:"",players:[]});
+const validAttributes=a=>Object.fromEntries(Object.keys(labels).filter(k=>Number.isInteger(a?.[k])&&a[k]>=1&&a[k]<=20).map(k=>[k,a[k]]));
 const player=p=>{
  if(!p||!str(p.name,150))throw Error("Spielername fehlt / Missing player name");
  const attrs={};for(const k of Object.keys(labels)){const n=p.attributes?.[k];if(Number.isInteger(n)&&n>=1&&n<=20)attrs[k]=n;}
- return {id:str(p.id,100)||id(),uid:/^\d+$/.test(String(p.uid??""))?String(p.uid):"",name:str(p.name,150),birth:date(p.birth||p.dateOfBirth),age:Number.isInteger(p.age)&&p.age>=0&&p.age<=60?p.age:null,position:str(p.position||(Array.isArray(p.positions)?p.positions.join(", "):p.positions),150),nationality:str(p.nationality,150),rating:str(p.rating,100),status:Object.hasOwn(statuses,p.status)?p.status:"open",notes:str(p.notes),attributes:attrs};
+ return {id:str(p.id,100)||id(),uid:/^\d+$/.test(String(p.uid??""))?String(p.uid):"",name:str(p.name,150),birth:date(p.birth||p.dateOfBirth),age:Number.isInteger(p.age)&&p.age>=0&&p.age<=60?p.age:null,position:str(p.position||(Array.isArray(p.positions)?p.positions.join(", "):p.positions),150),nationality:str(p.nationality,150),rating:str(p.rating,100),status:Object.hasOwn(statuses,p.status)?p.status:"open",notes:str(p.notes),attributes:attrs,...(date(p.attributeDate)?{attributeDate:date(p.attributeDate)}:{}),...(date(p.attributeBaselineDate)?{attributeBaselineDate:date(p.attributeBaselineDate),attributeBaseline:validAttributes(p.attributeBaseline)}:{})};
 };
 const same=(a,b)=>a.id===b.id||!!a.uid&&a.uid===b.uid||(!a.uid||!b.uid)&&a.name.toLowerCase()===b.name.toLowerCase()&&(!a.birth||!b.birth||a.birth===b.birth);
 function clean(d){
@@ -40,6 +41,25 @@ function clean(d){
  return {format:FORMAT,appliedSeeds:Array.isArray(d.appliedSeeds)?d.appliedSeeds.filter(x=>typeof x==="string"):[],years:years.sort((a,b)=>b.season.localeCompare(a.season))};
 }
 function merge(a,b){const out=clean(a),incoming=clean(b);out.appliedSeeds=[...new Set([...out.appliedSeeds,...incoming.appliedSeeds])];for(const y of incoming.years){let old=out.years.find(x=>x.season===y.season);if(!old){out.years.push(y);continue;}for(const k of ["date","preview","report"])if(!old[k])old[k]=y[k];for(const p of y.players)if(!old.players.some(x=>same(x,p)))old.players.push(p);}return clean(out);}
+function applyAttributeUpdates(archive,updates=[]){
+ const out=clean(archive);
+ for(const u of updates){
+  if(!u?.id||out.appliedSeeds.includes(u.id)||!validSeason(u.season)||!date(u.date)||!date(u.baselineDate))continue;
+  const y=out.years.find(x=>x.season===u.season);if(!y)continue;
+  for(const entry of u.players||[]){
+   const p=y.players.find(x=>x.uid===String(entry.uid));if(!p||p.attributeDate&&p.attributeDate>=u.date)continue;
+   const attrs=validAttributes(entry.attributes),baseline=validAttributes(entry.baseline);
+   if(Object.keys(attrs).length!==36||Object.keys(baseline).length!==36)throw Error("Invalid intake attribute update");
+   p.attributes={...p.attributes,...attrs};p.attributeDate=u.date;p.attributeBaselineDate=u.baselineDate;p.attributeBaseline=baseline;
+  }
+  out.appliedSeeds.push(u.id);
+ }
+ return clean(out);
+}
+function attributeChanges(p){
+ const rows=Object.entries(p.attributeBaseline||{}).filter(([k,v])=>Number.isInteger(p.attributes?.[k])).map(([k,v])=>[k,p.attributes[k]-v]);
+ return {up:rows.filter(([,v])=>v>0).length,down:rows.filter(([,v])=>v<0).length,total:rows.length};
+}
 function candidates(d,roster=[]){const arr=Array.isArray(d)?d:d?.players;if(!Array.isArray(arr))throw Error("Keine Spielerliste / No player list");const refs=new Map(roster.map(p=>[String(p.uid),p]));const result=[];for(const p of arr){if(!p||typeof p!=="object")continue;const ref=refs.get(String(p.uid));const src={...ref,...p,name:p.name||ref?.name};if(!str(src.name))continue;const n=player({...src,id:undefined,birth:src.dateOfBirth||src.birth,rating:"",status:"open",notes:""});if(!result.some(x=>same(x,n)))result.push(n);}return result.sort((a,b)=>(a.age??99)-(b.age??99)||a.name.localeCompare(b.name));}
 const profileHash=(year,p)=>"#youth-intake/"+encodeURIComponent(year)+"/"+encodeURIComponent(p.id);
 function profileTarget(archive,hash){
@@ -87,7 +107,7 @@ function scoutingReport(p){
  }
  return {details,sections:scoutSections.map(([key,de,en])=>({key,de,en,items:result[key]})).filter(x=>x.items.length)};
 }
-root.GB_intakeCore={FORMAT,season,blank,clean,merge,player,same,candidates,attributeGroups,attributeLevel,countryFlag,flagForPortrait,flagPortraitPath,profileHash,profileTarget,profileGroup,profileFacts,scoutingReport};
+root.GB_intakeCore={FORMAT,season,blank,clean,merge,player,same,candidates,attributeGroups,attributeLevel,countryFlag,flagForPortrait,flagPortraitPath,profileHash,profileTarget,profileGroup,profileFacts,scoutingReport,applyAttributeUpdates,attributeChanges};
 if(typeof document==="undefined")return;
 const $=id=>document.getElementById(id), t=(de,en)=>document.documentElement.lang==="en"?en:de;
 const node=(tag,text,cls)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
@@ -126,13 +146,13 @@ function renderProfile(){
  if(scout.details)rows.push([t("Persönlichkeit","Personality"),scout.details.personality],[t("Fußstärken","Foot strengths"),scout.details.feet]);
  for(const [label,value] of rows){const row=node("div",null,"data-row");row.append(node("span",label,"data-label"),node("strong",value||"—"));facts.append(row);}
  box.append(facts);const actions=node("div",null,"intake-detail-actions"),edit=btn(t("Bearbeiten","Edit"),()=>editPlayer(p));edit.dataset.editorOnly="";edit.disabled=!ready||busy;if(scout.sections.length)actions.append(btn(t("Scoutingbericht","Scouting report"),()=> $("intake-scout-report")?.scrollIntoView({block:"start",behavior:"smooth"})));actions.append(edit);box.append(actions);main.append(box);
- const development=node("div",null,"development-panel profile-box"),devHead=node("div",null,"development-player-head");devHead.append(node("h3",t("ENTWICKLUNG","DEVELOPMENT")));if(y.date)devHead.append(node("span",fmt(y.date)));development.append(devHead,node("p",t("Noch keine Vergleichswerte vorhanden.","No comparison data available."),"roster-note"));main.append(development);
+ const development=node("div",null,"development-panel profile-box"),devHead=node("div",null,"development-player-head");devHead.append(node("h3",t("ENTWICKLUNG","DEVELOPMENT")));if(p.attributeDate&&p.attributeBaselineDate){const changes=attributeChanges(p);devHead.append(node("span",fmt(p.attributeBaselineDate)+" – "+fmt(p.attributeDate)));const summary=node("p",null,"roster-note");summary.append(node("span",changes.up+" "+t("gestiegen","improved"),"attribute-delta positive"),document.createTextNode(" · "),node("span",changes.down+" "+t("gesunken","declined"),"attribute-delta negative"),document.createTextNode(" · "+t("Seit Aufnahme","Since intake")));development.append(devHead,summary);}else{if(y.date)devHead.append(node("span",fmt(y.date)));development.append(devHead,node("p",t("Noch keine Vergleichswerte vorhanden.","No comparison data available."),"roster-note"));}main.append(development);
  const attrs=node("div",null,"attributes-box"),groups=attributeGroups(p.attributes,profileGroup(p.position)==="GK");
- if(groups.length){for(const g of groups){const section=node("section",null,"attribute-category");section.append(node("h3",t(g.de,g.en)));let subheading=false;for(const [k,v] of g.rows){if(!subheading&&g.subkeys?.includes(k)){section.append(node("h4",t(g.subde,g.suben),"attribute-subheading"));subheading=true;}const row=node("div",null,"attribute-row"),value=node("strong",v,"fm-attribute-value");value.dataset.level=attributeLevel(v);const name=k.replaceAll("_"," ").replace(/^./,s=>s.toUpperCase());row.append(node("span",t(labels[k],name)),value,node("span","","attribute-delta"));section.append(row);}attrs.append(section);}main.append(attrs);}
+ if(groups.length){for(const g of groups){const section=node("section",null,"attribute-category");section.append(node("h3",t(g.de,g.en)));let subheading=false;for(const [k,v] of g.rows){if(!subheading&&g.subkeys?.includes(k)){section.append(node("h4",t(g.subde,g.suben),"attribute-subheading"));subheading=true;}const row=node("div",null,"attribute-row"),value=node("strong",v,"fm-attribute-value");value.dataset.level=attributeLevel(v);const name=k.replaceAll("_"," ").replace(/^./,s=>s.toUpperCase());const baseline=p.attributeBaseline?.[k],delta=Number.isInteger(baseline)?v-baseline:0,indicator=node("span",delta?(delta>0?"+":"")+delta:"","attribute-delta"+(delta>0?" positive":delta<0?" negative":""));if(delta)indicator.title=baseline+" → "+v;row.append(node("span",t(labels[k],name)),value,indicator);section.append(row);}attrs.append(section);}main.append(attrs);}
  else{const empty=node("div",null,"profile-box");empty.append(node("p",t("Noch keine Attribute importiert.","No attributes imported yet."),"roster-note"));main.append(empty);}
  if(scout.sections.length){
   const detail=node("section",null,"profile-box intake-detail-notes"),layout=node("div",null,"intake-scout-grid");
-  detail.id="intake-scout-report";detail.append(node("h3",t("SCOUTINGBERICHT","SCOUTING REPORT")));
+  detail.id="intake-scout-report";detail.append(node("h3",t("SCOUTINGBERICHT","SCOUTING REPORT")));if(p.attributeBaselineDate)detail.append(node("p",t("Ursprüngliche Einschätzung · ","Original assessment · ")+fmt(p.attributeBaselineDate),"roster-note"));
   const icons={strengths:"✓",development:"↑",role:"◎",watch:"!",assessment:"•"};
   for(const g of scout.sections){const section=node("section",null,"intake-scout-section");section.dataset.kind=g.key;const heading=node("h4"),icon=node("span",icons[g.key],"intake-scout-icon");icon.setAttribute("aria-hidden","true");heading.append(icon,node("span",t(g.de,g.en)));section.append(heading);const ul=node("ul");for(const item of g.items)ul.append(node("li",item));section.append(ul);layout.append(section);}
   detail.append(layout);main.append(detail);
@@ -185,5 +205,5 @@ $("intake-file").onchange=async e=>{const file=e.target.files[0];e.target.value=
  const y=current(),raw=candidates(d,root.GB_autoRoster?.players||[]),items=raw.filter(p=>!y.players.some(x=>same(x,p)));if(!items.length)throw Error(t("Keine neuen Spieler mit Namen gefunden.","No new named players found."));
  const chosen=new Set();dialog(t("Intake-Spieler auswählen","Select intake prospects"),()=>{const info=node("p",t("Nur bestätigte Intake-Spieler auswählen. Der Import ist eine Momentaufnahme der Daten.","Select only confirmed intake prospects. This import is a snapshot."),"intake-muted");$("intake-fields").append(info);const q=field(t("Spieler suchen","Search players"),"search");const list=node("div",null,"intake-picker");$("intake-fields").append(list);function draw(){list.replaceChildren();for(const p of items.filter(p=>p.name.toLowerCase().includes(q.value.toLowerCase()))){const row=node("label",null,"intake-pick-row"),c=node("input");c.type="checkbox";c.checked=chosen.has(p.id);c.onchange=()=>c.checked?chosen.add(p.id):chosen.delete(p.id);row.append(c,node("span",p.name),node("small",[p.age??"",p.position].filter(x=>x!=="").join(" · ")));list.append(row);}}q.oninput=draw;draw();},async()=>{if(!chosen.size)throw Error(t("Bitte mindestens ein Talent auswählen.","Select at least one prospect."));await update(d=>{let row=d.years.find(x=>x.season===y.season);for(const p of items.filter(p=>chosen.has(p.id)))if(!row.players.some(x=>same(x,p)))row.players.push(p);});});
  }catch(e){status(e.message,true);}};
-(async()=>{try{const saved=await root.GB_syncStorage.get(KEY);if(saved)data=clean(saved);const seed=root.GB_intakeSeed;if(seed&&!seed.appliedSeeds.every(id=>data.appliedSeeds?.includes(id))){const enriched=merge(data,seed);await root.GB_syncStorage.set(KEY,enriched);data=enriched;}selected=data.years[0].season;ready=true;}catch(e){status(t("Archiv konnte nicht geladen werden. Bitte Seite neu laden.","Could not load archive. Please reload."),true);}render();})();
+(async()=>{try{const saved=await root.GB_syncStorage.get(KEY);if(saved)data=clean(saved);const seed=root.GB_intakeSeed;let enriched=data;if(seed&&!seed.appliedSeeds.every(id=>data.appliedSeeds?.includes(id)))enriched=merge(enriched,seed);const updates=root.GB_intakeAttributeUpdates||[];if(updates.some(u=>!enriched.appliedSeeds?.includes(u.id)))enriched=applyAttributeUpdates(enriched,updates);if(enriched!==data){await root.GB_syncStorage.set(KEY,enriched);data=enriched;}selected=data.years[0].season;ready=true;}catch(e){status(t("Archiv konnte nicht geladen werden. Bitte Seite neu laden.","Could not load archive. Please reload."),true);}render();})();
 })(typeof window==="undefined"?globalThis:window);
