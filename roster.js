@@ -99,12 +99,13 @@ function route(){
  const isTeam=hash==="mannschaft"||hash.startsWith("mannschaft/");
  const isIntake=hash==="youth-intake"||hash.startsWith("youth-intake/"),isIntakeProfile=isIntake&&hash.startsWith("youth-intake/");
  const isTransfers=hash==="transfers"||hash.startsWith("transfers/");
+ const isTrophies=hash==="trophaeen";
  const isStory=hash==="stories"||hash.startsWith("stories/");
  const isComp=hash==="wettbewerbe"||hash.startsWith("wettbewerbe/");
  const parts=hash.split("/"),nextScope=["u19","loan"].includes(parts[1])?parts[1]:"first",wanted=Number(parts[nextScope==="first"?1:2]);
- $("home-page").hidden=isTeam||isComp||isStory||isIntake||isTransfers; $("transfers-page").hidden=!isTransfers; $("intake-page").hidden=!isIntake||isIntakeProfile; $("intake-profile-page").hidden=!isIntakeProfile; $("stories-page").hidden=!isStory; $("competitions-page").hidden=!isComp;$("roster-page").hidden=!isTeam;
+ $("home-page").hidden=isTeam||isComp||isStory||isIntake||isTransfers||isTrophies; $("trophies-page").hidden=!isTrophies; $("transfers-page").hidden=!isTransfers; $("intake-page").hidden=!isIntake||isIntakeProfile; $("intake-profile-page").hidden=!isIntakeProfile; $("stories-page").hidden=!isStory; $("competitions-page").hidden=!isComp;$("roster-page").hidden=!isTeam;
  document.querySelectorAll(".nav [aria-current]").forEach(x=>x.removeAttribute("aria-current"));
- document.querySelector('.nav [data-page="'+(isTeam?"team":isIntake?"intake":isComp?"competitions":isStory?"stories":isTransfers?"transfers":"home")+'"]').setAttribute("aria-current","page");
+ document.querySelector('.nav [data-page="'+(isTeam?"team":isIntake?"intake":isComp?"competitions":isStory?"stories":isTransfers?"transfers":isTrophies?"trophies":"home")+'"]').setAttribute("aria-current","page");
  if(isTeam){if(scope!==nextScope){$("roster-sidebar").replaceChildren();openGroups.clear();}
  scope=nextScope;players=scope==="u19"?prospects:scope==="loan"?loans:firstTeam;
  const p=players.find(x=>x.uid===wanted)||players.find(x=>x.uid===firstSelected)||players[0];selected=p?.uid;if(scope==="first")firstSelected=selected;if(p)openGroups.add(p.group);window.renderRoster();}
