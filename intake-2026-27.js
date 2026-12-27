@@ -2,7 +2,8 @@ window.GB_intakeSeed = {
   "format": "generation-brustring-youth-intake-v1",
   "appliedSeeds": [
     "2026-27-confirmed-2027-03-16",
-    "2027-28-confirmed-2028-05-26"
+    "2027-28-confirmed-2028-05-26",
+    "2027-28-jancker-2028-09-01"
   ],
   "years": [
     {
@@ -267,7 +268,7 @@ window.GB_intakeSeed = {
       "season": "2027/28",
       "date": "",
       "preview": "",
-      "report": "Stand: 26.05.2028. Vier bestätigte Talente des diesjährigen Youth Intake. Tim Junker und Jan Rinner erhalten die höchste sichtbare Potenzialeinschätzung dieses Jahrgangs (4–5 Sterne). Mario Vianello bringt Tempo und Kreativität mit, Luca Kessler eine gute technische und defensive Basis. Die Attribute stammen aus den vier Spielerprofilen vom 26.05.2028. Der genaue Intake-Termin und die numerischen PA-Werte wurden nicht bestätigt.",
+      "report": "Stand: 26.05.2028. Vier bestätigte Talente des diesjährigen Youth Intake. Tim Junker und Jan Rinner erhalten die höchste sichtbare Potenzialeinschätzung dieses Jahrgangs (4–5 Sterne). Mario Vianello bringt Tempo und Kreativität mit, Luca Kessler eine gute technische und defensive Basis. Die Attribute stammen aus den vier Spielerprofilen vom 26.05.2028. Der genaue Intake-Termin und die numerischen PA-Werte wurden nicht bestätigt. Nachtrag vom 01.09.2028: Sebastian Jancker gehört ebenfalls zum Jahrgang. Seine Attribute entsprechen dem Profilstand vom 01.09.2028.",
       "players": [
         {
           "id": "intake-2002156643",
@@ -466,6 +467,57 @@ window.GB_intakeSeed = {
             "natural_fitness": 9,
             "strength": 5,
             "pace": 6,
+            "jumping_reach": 12
+          }
+        },
+        {
+          "id": "intake-2002156650",
+          "uid": "2002156650",
+          "name": "Sebastian Jancker",
+          "birth": "2012-12-29",
+          "age": 15,
+          "position": "OM (RL)",
+          "nationality": "Deutschland",
+          "rating": "3–4 Sterne (Scouting)",
+          "status": "signed",
+          "notes": "Profilstand: 01.09.2028 · 175 cm · Ausgewogen · rechter Fuß sehr stark, linker schwach · Vertrag bis 30.06.2030.\nStärken: Kreativität 14, Ohne Ball 13, Abschluss, Passen und Technik jeweils 12. Perspektive: nach innen ziehender offensiver Mittelfeldspieler; bei unserer engen Formation langfristig auch ein zentraler Entwicklungsweg denkbar. Entwicklungsbedarf: Schnelligkeit, Dribbling, Konzentration und Kraft. Numerischer PA-Wert und Attribute zum Aufnahmezeitpunkt nicht bestätigt.",
+          "attributeDate": "2028-09-01",
+          "attributes": {
+            "finishing": 12,
+            "first_touch": 10,
+            "marking": 6,
+            "dribbling": 6,
+            "crossing": 8,
+            "heading": 5,
+            "passing": 12,
+            "tackling": 7,
+            "technique": 12,
+            "long_shots": 5,
+            "corners": 8,
+            "penalty_taking": 10,
+            "free_kicks": 10,
+            "long_throws": 6,
+            "aggression": 9,
+            "anticipation": 9,
+            "work_rate": 11,
+            "decisions": 8,
+            "leadership": 7,
+            "concentration": 5,
+            "flair": 14,
+            "bravery": 7,
+            "composure": 8,
+            "off_the_ball": 13,
+            "positioning": 8,
+            "teamwork": 8,
+            "vision": 10,
+            "determination": 12,
+            "acceleration": 12,
+            "stamina": 10,
+            "balance": 9,
+            "agility": 12,
+            "natural_fitness": 11,
+            "strength": 6,
+            "pace": 7,
             "jumping_reach": 12
           }
         }
