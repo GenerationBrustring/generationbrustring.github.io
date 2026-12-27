@@ -182,3 +182,27 @@ Object.assign(window.GB_PORTRAITS, {
     "kitEdited": true
   }
 });
+
+Object.assign(window.GB_PORTRAITS, {
+  "91208079": {
+    "file": "portraits/home-2728/91208079.jpg",
+    "name": "Philipp Treu",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000397286": {
+    "file": "portraits/home-2728/2000397286.jpg",
+    "name": "Arsène Kouassi",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  },
+  "2000467716": {
+    "file": "portraits/home-2728/2000467716.jpg",
+    "name": "Piet Scobel",
+    "generated": true,
+    "credit": "Generation Brustring",
+    "kitEdited": true
+  }
+});

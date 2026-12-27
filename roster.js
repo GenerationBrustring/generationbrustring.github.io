@@ -1,5 +1,5 @@
 (()=>{
-const data=GB_ROSTER, youth=GB_YOUTH, mayFirstIds=new Set([83261927,2000594957,2000594952]), firstTeam=[...data.players,...youth].filter(p=>p.squadScope==="first"||mayFirstIds.has(Number(p.uid))), prospects=youth.filter(p=>p.squadScope==="u19"&&p.potentialAbility>=139&&!mayFirstIds.has(Number(p.uid))), loans=data.players.filter(p=>p.squadScope==="loan"), allPlayers=[...data.players,...youth], portraitMap={...(window.GB_PORTRAITS||{}),...GB_YOUTH_PORTRAITS,...(window.GB_HOME_2728_PORTRAITS||{})};
+const data=GB_ROSTER, youth=GB_YOUTH, mayFirstIds=new Set([83261927,2000594957,2000594952]), firstTeam=[...data.players,...youth].filter(p=>p.squadScope==="first"||(mayFirstIds.has(Number(p.uid))&&p.squadScope!=="loan")), prospects=youth.filter(p=>p.squadScope==="u19"&&p.potentialAbility>=139&&!mayFirstIds.has(Number(p.uid))), loans=[...data.players,...youth].filter(p=>p.squadScope==="loan"), allPlayers=[...data.players,...youth], portraitMap={...(window.GB_PORTRAITS||{}),...GB_YOUTH_PORTRAITS,...(window.GB_HOME_2728_PORTRAITS||{})};
 let players=firstTeam,scope="first";
 window.GB_rosterSeedDate=data.squadDate;
 let storage;try{storage=window.localStorage}catch{}
@@ -119,7 +119,7 @@ window.renderRoster=()=>{
  title.dataset.de=scope==="u19"?"U19 · TALENTE":scope==="loan"?"LEIHSPIELER":"1. MANNSCHAFT";title.dataset.en=scope==="u19"?"U19 · PROSPECTS":scope==="loan"?"ON LOAN":"FIRST TEAM";
  title.textContent=title.dataset[language];
  $("save-status").textContent="FM27 · "+t("Attributstand: ","Attributes as of: ")+date(tracker.latestDate());
- $("roster-date").textContent=t("Kaderstand: ","Squad as of: ")+date(data.squadDate)+" · "+players.length+" "+t("Spieler","players")+" · "+t("Attribute: ","Attributes: ")+date(tracker.latestDate());
+ $("roster-date").textContent=t("Kaderstand: ","Squad as of: ")+date(data.squadDate)+(data.transferDate?" · "+t("Transfers: ","Transfers: ")+date(data.transferDate):"")+" · "+players.length+" "+t("Spieler","players")+" · "+t("Attribute: ","Attributes: ")+date(tracker.latestDate());
  const tabs=$("roster-scope");tabs.replaceChildren();
  for(const [id,de,en,list] of [["first","1. Mannschaft","First team",firstTeam],["u19","U19-Talente","U19 prospects",prospects],["loan","Verliehen","On loan",loans]]){const link=el("a","secondary",t(de,en)+" ("+list.length+")");link.href="#mannschaft"+(id==="first"?"":"/"+id);if(id===scope)link.setAttribute("aria-current","page");tabs.append(link)}
  if(!p){$("roster-sidebar").replaceChildren();$("player-picture").replaceChildren();$("player-main").replaceChildren(el("p","roster-note",t("Keine Spieler.","No players.")));return;}

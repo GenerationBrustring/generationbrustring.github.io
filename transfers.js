@@ -3,6 +3,20 @@
 const p="portraits/", l="transfer-logos/", w="Medien/Wappen/";
 const entry=(name,club,date,fee,photo,logo,max=null,loan=false)=>({name,club,date,fee,photo,logo,max,loan});
 const history={
+"2028/29":{asOf:"2028-09-01",complete:true,spent:22500000,received:525000,
+ arrivals:[
+ entry("Arsène Kouassi","FC Lorient","2028-08-19",7000000,p+"home-2728/2000397286.jpg",l+"lorient.png",9500000),
+ entry("Philipp Treu","SC Freiburg","2028-09-01",13750000,p+"home-2728/91208079.jpg",w+"944.png"),
+ entry("Piet Scobel","Hertha BSC","2028-09-01",2100000,p+"home-2728/2000467716.jpg",l+"hertha.png")],
+ departures:[
+ entry("Brayann Kenmoe","1. FC Kaiserslautern","2028-07-13",null,p+"home-2728/2000594952.jpg",l+"kaiserslautern.png",null,true),
+ entry("Tiago Tomás","Sparta Praha","2028-07-13",null,p+"83261927.jpg",l+"sparta-praha.png",null,true),
+ entry("Yannik Keitel","Holstein Kiel","2028-07-16",0,p+"home-2728/91179656.jpg",l+"holstein-kiel.png"),
+ entry("Leo Sauer","FC Schalke 04","2028-08-01",null,p+"2000192797.jpg",w+"920.png",null,true),
+ entry("Lukas Reich","1. FC Heidenheim","2028-09-01",null,p+"2000180864-2027.webp",l+"heidenheim.png",null,true),
+ entry("Chris Führich","Hull City","2028-09-01",null,p+"91178612.jpg",l+"hull-city.png",null,true),
+ entry("Noah Darvich","1. FC Kaiserslautern","2028-09-01",null,p+"noah-darvich.jpg",l+"kaiserslautern.png",null,true)]},
+
 "2027/28":{asOf:"2028-02-02",complete:true,spent:22000000,received:26500000,
  arrivals:[
  entry("Marc Casadó","FC Barcelona","2027-07-13",18000000,p+"home-2728/2000058198.jpg",l+"barcelona.png"),
@@ -26,10 +40,10 @@ const history={
  {...entry("Angelo Stiller","FC Bayern München",null,65000000,p+"91184426.jpg",w+"914.png"),clause:"sellon"}]}}
 window.GB_TRANSFER_HISTORY=history;
 if(typeof document==="undefined")return;
-let season="2027/28", filter="all";
+let season="2028/29", filter="all";
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 const t=(de,en)=>document.documentElement.lang==="en"?en:de;
-const fmt=n=>n===null?"–":(n>=1000000?new Intl.NumberFormat(t("de-DE","en-GB"),{maximumFractionDigits:2}).format(n/1000000)+t(" Mio. €","m €"):new Intl.NumberFormat(t("de-DE","en-GB")).format(n)+" €");
+const fmt=n=>n===null?"–":(Math.abs(n)>=1000000?new Intl.NumberFormat(t("de-DE","en-GB"),{maximumFractionDigits:2}).format(n/1000000)+t(" Mio. €","m €"):new Intl.NumberFormat(t("de-DE","en-GB")).format(n)+" €");
 const date=d=>d?new Date(d+"T12:00:00").toLocaleDateString(t("de-DE","en-GB"),{day:"2-digit",month:"2-digit",year:"numeric"}):t("Datum offen","Date unknown");
 function img(src,cls,alt){const n=el("img",cls);n.src=src;n.alt=alt;n.loading="lazy";n.addEventListener("error",()=>{n.hidden=true},{once:true});return n}
 function transferCard(r,incoming){
@@ -70,7 +84,7 @@ window.GB_renderTransfers=function(){
  controls.append(label,select);header.append(titles,controls);root.append(header);
  if(d.complete){
  const sum=el("div","gb-transfer-summary");
- for(const [title,amount,cls] of [[t("Ausgaben","Spending"),d.spent,"negative"],[t("Einnahmen","Income"),d.received,"positive"],[t("Transferbilanz","Net balance"),d.received-d.spent,"positive"]]){
+ for(const [title,amount,cls] of [[t("Ausgaben","Spending"),d.spent,"negative"],[t("Einnahmen","Income"),d.received,"positive"],[t("Transferbilanz","Net balance"),d.received-d.spent,d.received-d.spent<0?"negative":"positive"]]){
  const item=el("div","gb-transfer-stat");item.append(el("span","",title),el("strong",cls,(title===t("Transferbilanz","Net balance")&&amount>0?"+":"")+fmt(amount)));sum.append(item)}
  root.append(sum)
  }else root.append(el("p","gb-transfer-note",t("Die Transferhistorie dieser Saison ist noch nicht vollständig. Deshalb werden keine Gesamtsummen ausgewiesen.","This season’s transfer history is incomplete, so totals are not shown.")));
@@ -78,7 +92,8 @@ window.GB_renderTransfers=function(){
  for(const [key,de,en] of [["all","Alle","All"],["permanent","Festtransfers","Permanent"],["loan","Leihen","Loans"]]){
  const b=el("button","",t(de,en));b.type="button";b.dataset.filter=key;b.setAttribute("aria-pressed",String(key===filter));b.addEventListener("click",()=>{filter=key;window.GB_renderTransfers();root.querySelector('[data-filter="'+key+'"]')?.focus()});filters.append(b)}
  root.append(filters,panel(d.arrivals,true),panel(d.departures,false));
- if(d.complete)root.append(el("p","gb-transfer-note",t("Transferbilanz gemäß FM-Übersicht (26,5 Mio. € Einnahmen). Einzelablösen können durch zusätzliche Klauseln abweichen.","Balance according to the FM overview (€26.5m income). Individual fees may differ due to additional clauses.")));
- if(season==="2027/28")root.append(el("p","gb-transfer-credit",t("Foto Noah Darvich: Getty Images.","Noah Darvich photo: Getty Images.")));
+ if(season==="2028/29")root.append(el("p","gb-transfer-note",t("FM-Übersicht: 22,5 Mio. € Ausgaben und 525.000 € Einnahmen. Die angezeigten Einzelablösen ergeben 22,85 Mio. € vor möglichen Boni; die Differenz und die Zuordnung der Einnahmen sind nicht ersichtlich.","FM overview: €22.5m spent and €525,000 received. Listed individual fees total €22.85m before potential bonuses; the discrepancy and income allocation are not shown.")));
+ else if(d.complete)root.append(el("p","gb-transfer-note",t("Transferbilanz gemäß FM-Übersicht (26,5 Mio. € Einnahmen). Einzelablösen können durch zusätzliche Klauseln abweichen.","Balance according to the FM overview (€26.5m income). Individual fees may differ due to additional clauses.")));
+ if(season==="2027/28"||season==="2028/29")root.append(el("p","gb-transfer-credit",t("Foto Noah Darvich: Getty Images.","Noah Darvich photo: Getty Images.")));
 }
 })();
